@@ -1,98 +1,100 @@
-# MDView · 本地 Markdown 阅读器
+# MDView · A Local Markdown Reader
 
-**一个纯前端的 Markdown 阅读器：双击 `index.html` 就能用，不需要安装、不需要联网、没有任何第三方依赖。**
+**English** | [简体中文](README.zh-CN.md)
+
+**A pure front-end Markdown reader: double-click `index.html` and it just works — no install, no network, no third-party dependencies.**
 
 ![no dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![offline](https://img.shields.io/badge/works-offline-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-代码一共 4 个核心文件、约 130 KB，全部可读可审计。没有构建步骤，没有 `node_modules`，没有外链脚本和统计代码——把它拷到 U 盘里，在任何一台装了浏览器的机器上都能直接打开。
+Four core files, roughly 130 KB in total, all plain readable code you can audit. No build step, no `node_modules`, no external scripts or analytics — copy the folder onto a USB stick and it opens on any machine with a browser.
 
 ---
 
-## 快速上手
+## Quick start
 
-1. 双击 `index.html`（或把它拖进浏览器窗口）。
-2. 把任意 `.md` 文件拖进窗口，或按 `Ctrl+O` 选择文件。
-3. `Ctrl+F` 查找、`Ctrl+K` 打开大纲、`Ctrl+P` 打印成 PDF、`Ctrl+Shift+D` 切换深浅色。
+1. Double-click `index.html` (or drag it into a browser window).
+2. Drop any `.md` file into the window, or press `Ctrl+O` to pick one.
+3. `Ctrl+F` to find, `Ctrl+K` for the outline, `Ctrl+P` to print as PDF, `Ctrl+Shift+D` to toggle light/dark.
 
-想读整个文档目录：`Ctrl+Shift+O` 选文件夹 → 左侧树点文件名切换，相对路径的图片和文档间的 `.md` 链接都能正常跳转。
+To read a whole folder of docs: press `Ctrl+Shift+O`, then click files in the left-hand tree. Relative-path images and `.md` links between documents resolve correctly.
 
 > [!TIP]
-> Chrome / Edge 下功能最完整（可直接写回原文件）。Firefox / Safari 也可用，保存会走"下载"路径。
+> Chrome / Edge offer the fullest feature set (they can write back to the original file). Firefox / Safari work too — saving falls back to a download.
 
-## 主要能力
+## Features
 
-| 能力 | 说明 |
+| Feature | Details |
 |---|---|
-| 打开方式 | 拖拽 `.md` 到窗口 · `Ctrl+O` 选文件 · `Ctrl+Shift+O` 选文件夹 · 直接粘贴文本 |
-| 多文档 | 左侧标签列表，`Alt+←/→` 切换，`Ctrl+W` 关闭，状态栏显示未保存标记 |
-| 视图 | 渲染 / 分屏（左源码右预览，滚动同步）/ 纯源码，`Ctrl+E` 循环 |
-| 大纲 | 自动提取标题层级，点击跳转，滚动时高亮当前章节 |
-| 查找 | `Ctrl+F` 高亮全部匹配，`Enter` / `Shift+Enter` 逐个跳转 |
-| 导出 | 单文件 HTML（自带样式）· 下载 `.md` · 复制富文本 · 打印 / 存 PDF |
-| 保存 | 用文件选择器打开的文档可直接写回原文件；拖拽进来的以下载方式保存 |
-| 代码块 | 30+ 语言关键字高亮、行号、一键复制 |
-| 表格 | GFM 表格 + 列对齐 + 横向滚动 |
-| 任务列表 | `- [x]` 渲染成勾选框，点击即回写源码中对应的 `[ ]` / `[x]` |
-| 提示块 | `> [!NOTE]` `[!TIP]` `[!WARNING]` `[!IMPORTANT]` `[!CAUTION]` |
-| 图片 | 点击放大；打开文件夹时可解析 `![](./img/a.png)` 相对路径 |
-| 外观 | 字号、行高、页面宽度、中文字体（无衬线/衬线/等宽）、主题，设置存在本机 |
+| Opening files | Drag & drop a `.md` file · `Ctrl+O` for a file · `Ctrl+Shift+O` for a folder · or just paste text |
+| Multiple documents | Tab list in the sidebar, `Alt+←/→` to switch, `Ctrl+W` to close, unsaved marker in the status bar |
+| Views | Rendered / split (source left, preview right, scroll-synced) / source only, cycle with `Ctrl+E` |
+| Outline | Heading hierarchy extracted automatically, click to jump, current section highlighted while scrolling |
+| Find | `Ctrl+F` highlights every match, `Enter` / `Shift+Enter` to step through them |
+| Export | Standalone HTML (styles inlined) · download `.md` · copy as rich text · print / save as PDF |
+| Saving | Files opened through the file picker can be written back in place; dropped files are saved as downloads |
+| Code blocks | Syntax highlighting for 30+ languages, line numbers, one-click copy |
+| Tables | GFM tables with column alignment and horizontal scrolling |
+| Task lists | `- [x]` renders as a checkbox; clicking it writes `[ ]` / `[x]` back into the source |
+| Callouts | `> [!NOTE]` `[!TIP]` `[!WARNING]` `[!IMPORTANT]` `[!CAUTION]` |
+| Images | Click to zoom; with a folder open, relative paths like `![](./img/a.png)` resolve |
+| Appearance | Font size, line height, page width, CJK font family (sans / serif / mono), theme — settings persist locally |
 
-## 文件构成
+## Project structure
 
-| 文件 | 作用 |
+| File | Purpose |
 |---|---|
-| `index.html` | 入口，直接双击用浏览器打开 |
-| `styles.css` | 亮/暗主题、排版、代码高亮配色 |
-| `markdown.js` | 自研解析器：Markdown → HTML + 语法高亮 + 消毒 |
-| `app.js` | 交互：打开文件、标签页、大纲、查找、导出、设置 |
-| `启动本地服务.bat` | 可选。在本机起 `http://127.0.0.1:8765` 并打开页面（用于 `?file=` 预览与目录跳转） |
-| `使用说明.md` | 更详细的中文使用手册 |
+| `index.html` | Entry point — open it directly in a browser |
+| `styles.css` | Light/dark themes, typography, code highlighting palette |
+| `markdown.js` | Hand-written parser: Markdown → HTML, syntax highlighting, sanitizing |
+| `app.js` | Interaction: file opening, tabs, outline, find, export, settings |
+| `启动本地服务.bat` | Optional Windows helper. Starts a local server at `http://127.0.0.1:8765` and opens the page (enables `?file=` preview and folder navigation) |
+| `使用说明.md` | Detailed Chinese user manual |
 
-## 支持的语法
+## Supported syntax
 
-标题（ATX / Setext）、段落与换行、`**粗体**` / `*斜体*` / `~~删除线~~` / `==高亮==`、行内代码、围栏代码块、引用、有序 / 无序 / 嵌套 / 任务列表、表格、分割线、链接与自动链接、图片、脚注、引用式链接、HTML 注释、反斜杠转义，以及 `<u>` / `<kbd>` 等常见内联写法。
+ATX / Setext headings, paragraphs and line breaks, `**bold**` / `*italic*` / `~~strikethrough~~` / `==highlight==`, inline code, fenced code blocks, blockquotes, ordered / unordered / nested / task lists, tables, horizontal rules, links and autolinks, images, footnotes, reference-style links, HTML comments, backslash escapes, plus common inline tags such as `<u>` and `<kbd>`.
 
-**有意不支持**：LaTeX 数学公式；Mermaid 图表默认关闭（需联网加载 CDN，与"离线 / 零依赖"目标冲突，因此在设置里单独提供开关并明确提示）。
+**Deliberately unsupported:** LaTeX math; Mermaid diagrams are off by default (they would need a CDN, which conflicts with the "offline / zero dependency" goal, so it lives behind an explicit toggle in settings).
 
-## 安全边界
+## Security model
 
-| 项 | 处理方式 |
+| Area | Behaviour |
 |---|---|
-| 网络请求 | `file://` 下完全不联网：无外链脚本 / 字体 / 统计。`fetch` 只在本机 `http://127.0.0.1` 服务下用于读取 `?file=` 与跳转同源文档，跨源一律拒绝 |
-| XSS | 全部文本先做 HTML 转义；文档里的 `<script>`、内联事件、`javascript:` 链接会被拦截或转为纯文本；默认不执行文档内 HTML |
-| 链接协议 | 白名单：`http(s)` `mailto` `tel` `ftp` 与相对路径；`data:` 仅允许位图图片 |
-| 文件访问 | 只能读你主动选择的文件 / 文件夹，无后台扫描；图片相对路径只在当前会话内存中使用 |
-| 数据留存 | 设置与「最近打开」只存在浏览器 `localStorage`，不上传；可一键清空或恢复默认 |
-| 依赖 | 零依赖、无构建步骤，源码可直接阅读审计（设置面板内置 19 项解析自检） |
+| Network | No network access at all under `file://` — no external scripts, fonts, or analytics. `fetch` is only used when the page is served from local `http://127.0.0.1`, for `?file=` and same-origin document links; cross-origin requests are refused |
+| XSS | All text is HTML-escaped first; `<script>`, inline event handlers and `javascript:` links in documents are blocked or shown as plain text; embedded HTML is not executed by default |
+| Link protocols | Allowlist: `http(s)`, `mailto`, `tel`, `ftp` and relative paths; `data:` only for bitmap images |
+| File access | Only files and folders you explicitly pick; no background scanning; relative image paths live in memory for the session only |
+| Data retention | Settings and the "recent" list stay in browser `localStorage` and are never uploaded; both can be cleared |
+| Dependencies | Zero dependencies, no build step — the source is directly auditable (the settings panel ships 19 parser self-checks) |
 
-## 快捷键
+## Keyboard shortcuts
 
-| 按键 | 功能 |
+| Key | Action |
 |---|---|
-| `Ctrl+O` | 打开文件 |
-| `Ctrl+Shift+O` | 打开文件夹 |
-| `Ctrl+S` | 保存 / 写回原文件 |
-| `Ctrl+E` | 渲染 / 分屏 / 源码 循环 |
-| `Ctrl+F` | 查找 |
-| `Ctrl+Shift+D` | 主题切换 |
-| `Ctrl+P` | 打印 / 存 PDF |
-| `Ctrl+B` | 显示 / 隐藏侧栏 |
-| `Ctrl+K` | 大纲 / 目录 |
-| `Alt+←/→` | 切换标签 |
-| `Esc` | 关闭浮层 / 退出查找 |
+| `Ctrl+O` | Open file |
+| `Ctrl+Shift+O` | Open folder |
+| `Ctrl+S` | Save / write back to the original file |
+| `Ctrl+E` | Cycle rendered / split / source |
+| `Ctrl+F` | Find in document |
+| `Ctrl+Shift+D` | Toggle theme |
+| `Ctrl+P` | Print / save as PDF |
+| `Ctrl+B` | Show / hide sidebar |
+| `Ctrl+K` | Outline / table of contents |
+| `Alt+←/→` | Switch tabs |
+| `Esc` | Close overlay / exit find |
 
-## 部署到别处
+## Running it elsewhere
 
-把整个文件夹拷走即可。想用 `?file=` 只读预览（例如 `http://127.0.0.1:8765/index.html?file=docs/笔记.md`），双击 `启动本地服务.bat`，或在目录里执行：
+Just copy the folder. To use `?file=` read-only preview (e.g. `http://127.0.0.1:8765/index.html?file=docs/notes.md`), either run the Windows helper script or start a server yourself:
 
 ```bash
 python -m http.server 8765
 ```
 
-因为它是纯静态页面，也可以直接托管在 GitHub Pages / 任意静态空间上使用（保存写回原文件这类能力需要本地服务，在线访问时退化为下载）。
+Since it is a purely static page, it also runs on GitHub Pages or any static host (writing back to the original file needs a local server; over the web it degrades to a download).
 
-## 许可
+## License
 
 [MIT](LICENSE)
