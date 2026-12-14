@@ -1,6 +1,6 @@
 # mdview
 
-**A Simple, Fast & Private Markdown Viewer for Everyone.**
+**A Simple, Fast & Private Markdown Viewer**
 
 ![no dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![offline](https://img.shields.io/badge/works-offline-blue)
@@ -12,12 +12,11 @@ mdview is a lightweight, browser-based Markdown viewer designed for everyone. Wh
 
 ### ✨ Why mdview?
 
-- 🚀 **Lightweight & Fast** — Minimal overhead and instant loading.
-- 🔒 **Privacy First** — Your documents stay on your device.
-- 🌐 **Works Offline** — No internet connection required.
-- 📦 **Zero Dependencies** — Simple, portable, and easy to use.
-- 📝 **Easy to Read** — Clean typography and a distraction-free interface.
-- 💚 **Free & Open Source** — Open source under the MIT License.
+- 💚 **Free & Open Source** — MIT licensed. Fork it, ship it, no strings.
+- ⚡ **No Installation Required** — Double-click `index.html`. No installer, no package manager, no config file.
+- 🔌 **Offline First** — Not a single network request under `file://`. Works on a plane, in a vault, off a USB stick.
+- 🔒 **Privacy Friendly** — Documents are parsed in your browser and never uploaded. No analytics, no telemetry.
+- 📦 **Zero Dependencies** — No framework, no CDN, no build step. Four files you can read end to end.
 
 ### 🎯 Our Mission
 

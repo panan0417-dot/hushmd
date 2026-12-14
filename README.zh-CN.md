@@ -1,12 +1,22 @@
-# MDView · 本地 Markdown 阅读器
+# mdview · 本地 Markdown 阅读器
 
 [English](README.md) | **简体中文**
 
-**一个纯前端的 Markdown 阅读器：双击 `index.html` 就能用，不需要安装、不需要联网、没有任何第三方依赖。**
+**一个简单、快速、注重隐私的 Markdown 阅读器。**
+
+一个纯前端的 Markdown 阅读器：双击 `index.html` 就能用，不需要安装、不需要联网、没有任何第三方依赖。
 
 ![no dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![offline](https://img.shields.io/badge/works-offline-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
+
+### ✨ 为什么选择 mdview
+
+- 💚 **免费开源** — MIT 许可，随便 fork、随便分发，没有附加条件。
+- ⚡ **免安装** — 双击 `index.html` 即可。没有安装包、没有包管理器、没有配置文件。
+- 🔌 **离线优先** — 在 `file://` 下不发起任何网络请求。飞机上、内网里、U 盘里都能用。
+- 🔒 **隐私友好** — 文档只在你的浏览器里解析，从不上传。没有统计，没有埋点。
+- 📦 **零依赖** — 没有框架、没有 CDN、没有构建步骤。四个文件，从头读到尾也读得完。
 
 代码一共 4 个核心文件、约 130 KB，全部可读可审计。没有构建步骤，没有 `node_modules`，没有外链脚本和统计代码——把它拷到 U 盘里，在任何一台装了浏览器的机器上都能直接打开。
 
