@@ -924,6 +924,40 @@
     return html + '</ol></section>';
   }
 
+  /** 预扫描脚注定义（跳过围栏代码块）。
+   *  必须在 blocks() 之前完成：正文段落先于定义出现时，内联替换才能找到 fnDefs。 */
+  function collectFootnotes(lines, ctx) {
+    var fence = null, closeRe = null, i = 0;
+    while (i < lines.length) {
+      var l = lines[i];
+      if (fence) {
+        if (closeRe.test(l)) fence = null;
+        i++;
+        continue;
+      }
+      var f = RE_FENCE.exec(l);
+      if (f) {
+        fence = f[1];
+        closeRe = new RegExp('^ {0,3}' + fence.charAt(0) + '{' + fence.length + ',}[ \\t]*$');
+        i++;
+        continue;
+      }
+      var m = RE_FNDEF.exec(l);
+      if (!m) { i++; continue; }
+      var fid = m[1], flines = [m[2] || ''];
+      lines[i] = '';
+      i++;
+      while (i < lines.length &&
+             (/^(?: {4,}| {1,3}\S)/.test(lines[i]) ||
+              (lines[i].trim() !== '' && !isBlockStart(lines[i], lines[i + 1])))) {
+        flines.push(lines[i].replace(/^ {2,4}/, ''));
+        lines[i] = '';
+        i++;
+      }
+      ctx.fnDefs[fid] = flines;
+    }
+  }
+
   /** 预扫描引用式链接定义（跳过围栏代码块），使引用可以先于使用处出现 */
   function collectDefs(lines, ctx) {
     var fence = null, closeRe = null;
@@ -967,6 +1001,7 @@
     try {
       var lines = normalize(src).split('\n');
       collectDefs(lines, ctx);
+      collectFootnotes(lines, ctx);
       html = blocks(lines, ctx) + renderFootnotes(ctx);
     } catch (e) {
       html = '<div class="parse-error"><b>解析出错，已按纯文本显示</b><pre>' + escapeHtml(String(src)) + '</pre></div>';
@@ -1000,7 +1035,7 @@
       ['外部链接', '[x](https://a.b/c)', 'rel="noopener noreferrer"', 1],
       ['XSS 转义', '<script>alert(1)</script>\n', '<script>', 0],
       ['图片懒加载', '![a](b.png)', 'loading="lazy"', 1],
-      ['脚注', '文本[^1]\n\n[^1]: 说明\n', 'fnref', 1],
+      ['脚注正文引用', '文本[^1]\n\n[^1]: 说明\n', '<sup class="fnref"', 1],
       ['嵌套列表', '- a\n  - b\n', '<ul class="tight"><li>a\n<ul', 1],
       ['有序列表', '3. a\n4. b\n', 'start="3"', 1],
       ['软换行', 'a  \nb\n', '<br>', 1],

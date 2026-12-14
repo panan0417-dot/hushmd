@@ -1115,5 +1115,5 @@
     toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2600);
   }
 
-  window.MDVIEW = { docs: docs, prefs: prefs, render: render, open: open };
+  window.HUSHMD = { docs: docs, prefs: prefs, render: render, open: open };
 })();
