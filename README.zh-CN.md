@@ -10,6 +10,18 @@
 
 代码一共 4 个核心文件、约 130 KB，全部可读可审计。没有构建步骤，没有 `node_modules`，没有外链脚本和统计代码——把它拷到 U 盘里，在任何一台装了浏览器的机器上都能直接打开。
 
+![MDView 演示](docs/demo.gif)
+
+---
+
+## 界面截图
+
+| 渲染视图 | 分屏视图 |
+|---|---|
+| ![渲染视图](docs/screenshot-hero.png) | ![分屏视图](docs/screenshot-split.png) |
+| **深色主题** | **大纲面板** |
+| ![深色主题](docs/screenshot-dark.png) | ![大纲面板](docs/screenshot-outline.png) |
+
 ---
 
 ## 快速上手
@@ -49,8 +61,9 @@
 | `styles.css` | 亮/暗主题、排版、代码高亮配色 |
 | `markdown.js` | 自研解析器：Markdown → HTML + 语法高亮 + 消毒 |
 | `app.js` | 交互：打开文件、标签页、大纲、查找、导出、设置 |
-| `启动本地服务.bat` | 可选。在本机起 `http://127.0.0.1:8765` 并打开页面（用于 `?file=` 预览与目录跳转） |
-| `使用说明.md` | 更详细的中文使用手册 |
+| `start-server.bat` | 可选。在本机起 `http://127.0.0.1:8765` 并打开页面（用于 `?file=` 预览与目录跳转） |
+| `USAGE.md` | 完整使用手册（英文） |
+| `docs/` | 截图、演示 GIF，以及生成它们所用的示例文档 `release-notes.md` |
 
 ## 支持的语法
 
@@ -87,13 +100,24 @@
 
 ## 部署到别处
 
-把整个文件夹拷走即可。想用 `?file=` 只读预览（例如 `http://127.0.0.1:8765/index.html?file=docs/笔记.md`），双击 `启动本地服务.bat`，或在目录里执行：
+把整个文件夹拷走即可。想用 `?file=` 只读预览（例如 `http://127.0.0.1:8765/index.html?file=docs/release-notes.md`），双击 `start-server.bat`，或在目录里执行：
 
 ```bash
 python -m http.server 8765
 ```
 
 因为它是纯静态页面，也可以直接托管在 GitHub Pages / 任意静态空间上使用（保存写回原文件这类能力需要本地服务，在线访问时退化为下载）。
+
+## 参与贡献
+
+| 文档 | 内容 |
+|---|---|
+| [USAGE.md](USAGE.md) | 完整手册：全部功能、安全模型、所有快捷键 |
+| [ROADMAP.md](ROADMAP.md) | 已计划什么、明确不做什么、以及原因 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 四条硬性约束、代码结构、如何验证改动 |
+| [Issues](https://github.com/panan0417-dot/mdview/issues/new/choose) | 缺陷与需求都走结构化模板 |
+
+项目有四条硬性约束：**零依赖、无构建步骤、默认不联网、渲染前先消毒**。要打破其中任何一条，需要的是论证，而不是补丁。
 
 ## 许可
 

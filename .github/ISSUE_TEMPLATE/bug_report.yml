@@ -1,0 +1,82 @@
+name: Bug report
+description: Something renders incorrectly, breaks, or misbehaves
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. A minimal Markdown snippet plus the browser and open method usually gets to a fix fast.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+      placeholder: |
+        The table header row disappears when the table has an empty first cell.
+        Expected: an empty header cell is rendered as a blank th.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Markdown that reproduces it
+      description: Paste the smallest document that shows the problem. Trim everything else out.
+      render: markdown
+      placeholder: |
+        | a | b |
+        |---|---|
+        | 1 | 2 |
+    validations:
+      required: false
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 131 / Edge 131 / Firefox 133 / Safari 18.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: opened-via
+    attributes:
+      label: How did you open MDView
+      description: Behaviour differs between these three, especially for saving and `?file=`.
+      options:
+        - Double-clicked index.html (file://)
+        - Local server (http://127.0.0.1:8765)
+        - GitHub Pages
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen
+      options:
+        - Rendering / parser
+        - Code highlighting
+        - Tables
+        - Task lists
+        - Callouts
+        - Outline / table of contents
+        - Find
+        - Export / print
+        - Saving
+        - Theme / typography
+        - Keyboard shortcuts
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I ran the built-in self-test (Settings -> Run self-test) and it passed
+        - label: I searched existing issues and this is not a duplicate
+        - label: This is not a security issue (those go to the repository owner privately)

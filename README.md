@@ -10,6 +10,20 @@
 
 Four core files, roughly 130 KB in total, all plain readable code you can audit. No build step, no `node_modules`, no external scripts or analytics — copy the folder onto a USB stick and it opens on any machine with a browser.
 
+![MDView demo](docs/demo.gif)
+
+---
+
+## Screenshots
+
+| Rendered view | Split view |
+|---|---|
+| ![Rendered view](docs/screenshot-hero.png) | ![Split view](docs/screenshot-split.png) |
+| **Dark theme** | **Outline panel** |
+| ![Dark theme](docs/screenshot-dark.png) | ![Outline](docs/screenshot-outline.png) |
+
+> The interface is currently Chinese-only. See [ROADMAP.md](ROADMAP.md) — an English UI is the next item.
+
 ---
 
 ## Quick start
@@ -49,8 +63,9 @@ To read a whole folder of docs: press `Ctrl+Shift+O`, then click files in the le
 | `styles.css` | Light/dark themes, typography, code highlighting palette |
 | `markdown.js` | Hand-written parser: Markdown → HTML, syntax highlighting, sanitizing |
 | `app.js` | Interaction: file opening, tabs, outline, find, export, settings |
-| `启动本地服务.bat` | Optional Windows helper. Starts a local server at `http://127.0.0.1:8765` and opens the page (enables `?file=` preview and folder navigation) |
-| `使用说明.md` | Detailed Chinese user manual |
+| `start-server.bat` | Optional Windows helper. Starts a local server at `http://127.0.0.1:8765` and opens the page (enables `?file=` preview and folder navigation) |
+| `USAGE.md` | Full user manual |
+| `docs/` | Screenshots, demo GIF, and `release-notes.md` — the sample document used for them |
 
 ## Supported syntax
 
@@ -87,13 +102,24 @@ ATX / Setext headings, paragraphs and line breaks, `**bold**` / `*italic*` / `~~
 
 ## Running it elsewhere
 
-Just copy the folder. To use `?file=` read-only preview (e.g. `http://127.0.0.1:8765/index.html?file=docs/notes.md`), either run the Windows helper script or start a server yourself:
+Just copy the folder. To use `?file=` read-only preview (e.g. `http://127.0.0.1:8765/index.html?file=docs/release-notes.md`), run `start-server.bat` on Windows, or start a server yourself:
 
 ```bash
 python -m http.server 8765
 ```
 
 Since it is a purely static page, it also runs on GitHub Pages or any static host (writing back to the original file needs a local server; over the web it degrades to a download).
+
+## Contributing
+
+| Document | Contents |
+|---|---|
+| [USAGE.md](USAGE.md) | Full manual: every feature, the security model, all shortcuts |
+| [ROADMAP.md](ROADMAP.md) | What is planned, what is deliberately not planned, and why |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | The four rules, code layout, how to test a change |
+| [Issues](https://github.com/panan0417-dot/mdview/issues/new/choose) | Bug reports and feature requests use structured templates |
+
+The project holds four rules: **zero dependencies, no build step, no network by default, sanitize before render.** Changes that break one of them need a good argument, not just a patch.
 
 ## License
 

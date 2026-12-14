@@ -115,6 +115,7 @@ button { cursor: pointer; }
 #app {
   display: grid;
   grid-template-columns: var(--side-w) 5px 1fr;
+  grid-template-rows: minmax(0, 1fr);
   height: 100vh;
 }
 #app.no-side { grid-template-columns: 1fr; }
@@ -192,7 +193,7 @@ button { cursor: pointer; }
 #vsplit:hover, #vsplit.drag { background: var(--accent-soft); }
 
 /* ===================== 主区 ===================== */
-#main { display: flex; flex-direction: column; min-width: 0; background: var(--bg); }
+#main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
 
 #topbar {
   display: flex; align-items: center; gap: 10px;

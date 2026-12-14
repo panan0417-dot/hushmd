@@ -1,0 +1,55 @@
+name: Feature request
+description: Suggest a capability or an improvement
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        MDView keeps four rules: zero dependencies, no build step, no network by default, and everything sanitized before render.
+        Please check [ROADMAP.md](https://github.com/panan0417-dot/mdview/blob/main/ROADMAP.md) first — if your idea is already listed, add your use case there instead of opening a new issue.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve
+      description: Describe the situation, not the solution. "I read a lot of specs with math in them" beats "add KaTeX".
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like to happen
+    validations:
+      required: true
+
+  - type: dropdown
+    id: constraints
+    attributes:
+      label: Does this need to break one of the four rules
+      description: Be honest here — it is the most useful part of the request.
+      options:
+        - No, it fits the current constraints
+        - Yes, it needs a third-party library (opt-in toggle)
+        - Yes, it needs network access
+        - Yes, it needs a build step
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have considered
+      description: Including other tools that already do this well.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked ROADMAP.md and existing issues
+        - label: I am willing to work on this myself
