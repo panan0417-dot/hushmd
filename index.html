@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MDView · 本地 Markdown 阅读器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6fed'/%3E%3Cpath d='M7 22V10h3.4l3.3 5.2L17 10h3.4v12H17.6v-7.3l-3.1 4.6h-.5l-3.1-4.6V22H7Zm16.6 0-4-5.2h2.6V13h2.8v3.8H27l-3.4 5.2Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M7 22V10h3.4l3.3 5.2L17 10h3.4v12H17.6v-7.3l-3.1 4.6h-.5l-3.1-4.6V22H7Zm16.6 0-4-5.2h2.6V13h2.8v3.8H27l-3.4 5.2Z" fill="var(--bg)"/></svg>
+      <b>MDView</b>
+      <span class="ver">v1.0 · 离线</span>
+    </div>
+
+    <nav class="stab" role="tablist">
+      <button class="stab-btn is-on" data-stab="files" role="tab">文件</button>
+      <button class="stab-btn" data-stab="toc" role="tab">目录</button>
+    </nav>
+
+    <div id="panel-files" class="panel">
+      <div class="side-acts">
+        <button id="btn-open-file" class="mini">打开文件</button>
+        <button id="btn-open-dir" class="mini">打开文件夹</button>
+      </div>
+      <div class="side-sub">已打开</div>
+      <div id="tabs" class="tree"></div>
+      <div class="side-sub">文件夹</div>
+      <div id="tree" class="tree"><p class="empty">未选择文件夹。<br>可用「打开文件夹」浏览整个目录，或直接把文件拖进窗口。</p></div>
+      <div class="side-sub">最近</div>
+      <div id="recent" class="tree"><p class="empty">暂无记录。</p></div>
+    </div>
+
+    <div id="panel-toc" class="panel hidden">
+      <div id="toc" class="toc"><p class="empty">打开文档后在这里显示标题大纲。</p></div>
+    </div>
+
+    <footer class="side-foot">
+      <span title="全部内容只在你的浏览器里解析，不联网、不上传、无第三方依赖">本机解析 · 零依赖</span>
+      <button id="btn-github-free" class="linklike" data-act="about">关于</button>
+    </footer>
+  </aside>
+
+  <div id="vsplit" title="拖动调整侧栏宽度"></div>
+
+  <main id="main">
+    <div id="topbar">
+      <button id="btn-side" class="icon" title="显示 / 隐藏侧栏 (Ctrl+B)">☰</button>
+      <div id="docmeta">
+        <span id="doctitle">未打开文档</span>
+        <span id="docsub" class="sub"></span>
+      </div>
+      <div id="tools">
+        <div id="findwrap" class="find hidden">
+          <input id="find" type="search" placeholder="查找…" autocomplete="off">
+          <span id="findcount"></span>
+          <button id="find-prev" class="icon" title="上一个 (Shift+Enter)">↑</button>
+          <button id="find-next" class="icon" title="下一个 (Enter)">↓</button>
+          <button id="find-close" class="icon" title="关闭 (Esc)">×</button>
+        </div>
+        <div class="seg" id="viewseg">
+          <button data-view="render" class="is-on">渲染</button>
+          <button data-view="split">分屏</button>
+          <button data-view="source">源码</button>
+        </div>
+        <button id="btn-theme" class="icon" title="切换主题 (Ctrl+Shift+D)">☾</button>
+        <button id="btn-menu" class="icon" title="更多操作">⋯</button>
+      </div>
+      <div id="menu" class="menu hidden">
+        <button data-act="open-file">打开文件…<kbd>Ctrl O</kbd></button>
+        <button data-act="open-dir">打开文件夹…</button>
+        <button data-act="save">保存到原文件<kbd>Ctrl S</kbd></button>
+        <button data-act="export-html">导出为 HTML</button>
+        <button data-act="export-md">另存为 Markdown</button>
+        <button data-act="copy-html">复制渲染结果（富文本）</button>
+        <button data-act="print">打印 / 存为 PDF<kbd>Ctrl P</kbd></button>
+        <hr>
+        <button data-act="find">在文档中查找<kbd>Ctrl F</kbd></button>
+        <button data-act="toc">大纲 / 目录<kbd>Ctrl K</kbd></button>
+        <button data-act="settings">设置<kbd>Ctrl ,</kbd></button>
+        <hr>
+        <button data-act="about">关于与安全说明</button>
+      </div>
+    </div>
+
+    <div id="content" class="view-render">
+      <div id="pane-render" class="pane"><article id="article" class="markdown"></article></div>
+      <div id="pane-source" class="pane hidden"><textarea id="source" spellcheck="false" placeholder="把 Markdown 文本粘贴到这里…"></textarea></div>
+    </div>
+
+    <div id="statusbar">
+      <span id="st-file" class="st"></span>
+      <span id="st-count" class="st"></span>
+      <span id="st-note" class="st warn"></span>
+      <span class="spacer"></span>
+      <span id="st-pos" class="st">0%</span>
+      <span class="st keys">Ctrl O 打开 · Ctrl F 查找 · Ctrl S 保存 · ? 快捷键</span>
+    </div>
+  </main>
+</div>
+
+<div id="dropzone" class="hidden"><div class="dz-box"><b>松手即可打开</b><span>支持 .md / .markdown / .txt / 代码文件 / 图片</span></div></div>
+
+<div id="settings" class="modal hidden" role="dialog" aria-modal="true" aria-label="设置">
+  <div class="sheet">
+    <header><b>设置</b><button id="set-close" class="icon">×</button></header>
+    <div class="rows">
+      <label class="row"><span>正文字号</span><input id="s-fontsize" type="range" min="13" max="22" step="1"><output id="o-fontsize"></output></label>
+      <label class="row"><span>正文行高</span><input id="s-lineheight" type="range" min="140" max="200" step="5"><output id="o-lineheight"></output></label>
+      <label class="row"><span>页面宽度</span><select id="s-width"><option value="narrow">窄（720px）</option><option value="normal">常规（860px）</option><option value="wide">宽（1100px）</option><option value="full">铺满窗口</option></select></label>
+      <label class="row"><span>主题</span><select id="s-theme"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+      <label class="row"><span>中文字体</span><select id="s-cjk"><option value="sans">黑体 / 无衬线</option><option value="serif">宋体 / 衬线</option><option value="mono">等宽</option></select></label>
+      <label class="row"><span>代码块</span><select id="s-code"><option value="lines">行号 + 高亮</option><option value="hl">仅高亮</option><option value="plain">不高亮</option></select></label>
+      <label class="row check"><input id="s-breaks" type="checkbox"><span>源码中的软换行按换行处理</span></label>
+      <label class="row check"><input id="s-html" type="checkbox"><span>渲染原始 HTML（关闭最安全）</span></label>
+      <label class="row check"><input id="s-mermaid" type="checkbox"><span>启用 Mermaid 图表（需联网加载 CDN）</span></label>
+      <p class="hint">设置只保存在本机 localStorage；「渲染原始 HTML」和「Mermaid」会扩大权限，默认关闭。</p>
+      <div class="row btns"><button id="s-reset" class="mini">恢复默认</button><span class="spacer"></span><button id="s-selftest" class="mini">运行自检</button></div>
+      <pre id="selftest" class="selftest hidden"></pre>
+    </div>
+  </div>
+</div>
+
+<div id="about" class="modal hidden" role="dialog" aria-modal="true" aria-label="关于">
+  <div class="sheet">
+    <header><b>关于 MDView</b><button id="about-close" class="icon">×</button></header>
+    <div class="rows prose">
+      <p><b>是什么</b>：一个纯前端的本地 Markdown 阅读器。4 个核心文件、零依赖、无需安装，双击 <code>index.html</code> 就能用。</p>
+      <p><b>安全边界</b>：</p>
+      <ul>
+        <li>所有内容都在这台机器的浏览器里解析，代码全在本地文件里可读，没有外链脚本、外链字体和统计。</li>
+        <li>渲染前对全文做 HTML 转义与 URL 白名单过滤（<code>javascript:</code> 等协议会被拦截），默认不执行文档里的 HTML。</li>
+        <li>只读你主动选择的文件；<code>fetch</code> 仅在本机 <code>127.0.0.1</code> 服务下用于 <code>?file=</code> 与同源文档跳转，跨源一律拒绝。</li>
+        <li>设置与「最近打开」只存在浏览器 localStorage，不上传；侧栏可一键清空。</li>
+      </ul>
+      <p><b>快捷键</b>：Ctrl+O 打开 · Ctrl+S 保存 · Ctrl+F 查找 · Ctrl+B 侧栏 · Ctrl+K 大纲 · Ctrl+Shift+D 主题 · Esc 关闭浮层 · ? 全部快捷键</p>
+      <p class="hint">想部署到别处：把整个文件夹拷走即可（也可 <code>python -m http.server</code> 起个本机服务以便加载相对路径图片与保存功能）。</p>
+    </div>
+  </div>
+</div>
+
+<div id="shortcut" class="modal hidden" role="dialog" aria-modal="true" aria-label="快捷键">
+  <div class="sheet">
+    <header><b>快捷键</b><button id="sc-close" class="icon">×</button></header>
+    <div class="rows"><table id="sc-table" class="sc"></table></div>
+  </div>
+</div>
+
+<div id="lightbox" class="hidden"><img id="lightbox-img" alt=""></div>
+
+<input id="file-input" type="file" multiple accept=".md,.markdown,.mdown,.mkd,.txt,.text,.rst,.html,.htm,.json,.jsonc,.yaml,.yml,.toml,.ini,.csv,.tsv,.log,.js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.go,.rs,.java,.c,.h,.cpp,.hpp,.cs,.rb,.php,.sh,.bash,.ps1,.sql,.xml,.svg,.css,.scss,.less,.bat,.cmd,.makefile,.dockerfile" hidden>
+<input id="dir-input" type="file" webkitdirectory directory multiple hidden>
+
+<script src="markdown.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
