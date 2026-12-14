@@ -1,16 +1,34 @@
-# MDView · A Local Markdown Reader
+# mdview
 
-**English** | [简体中文](README.zh-CN.md)
-
-**A pure front-end Markdown reader: double-click `index.html` and it just works — no install, no network, no third-party dependencies.**
+**A Simple, Fast & Private Markdown Viewer for Everyone.**
 
 ![no dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![offline](https://img.shields.io/badge/works-offline-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+mdview is a lightweight, browser-based Markdown viewer designed for everyone. Whether you're reading documentation, technical notes, README files, or personal knowledge bases, mdview makes viewing Markdown documents simple and enjoyable.
+
+### ✨ Why mdview?
+
+- 🚀 **Lightweight & Fast** — Minimal overhead and instant loading.
+- 🔒 **Privacy First** — Your documents stay on your device.
+- 🌐 **Works Offline** — No internet connection required.
+- 📦 **Zero Dependencies** — Simple, portable, and easy to use.
+- 📝 **Easy to Read** — Clean typography and a distraction-free interface.
+- 💚 **Free & Open Source** — Open source under the MIT License.
+
+### 🎯 Our Mission
+
+Make Markdown documents accessible and enjoyable for everyone.
+No complicated setup. No unnecessary features. Just a better way to read Markdown.
+
+---
+
 Four core files, roughly 130 KB in total, all plain readable code you can audit. No build step, no `node_modules`, no external scripts or analytics — copy the folder onto a USB stick and it opens on any machine with a browser.
 
-![MDView demo](docs/demo.gif)
+![mdview demo](docs/demo.gif)
 
 ---
 
