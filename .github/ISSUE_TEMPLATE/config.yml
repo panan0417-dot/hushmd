@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: User manual
-    url: https://github.com/panan0417-dot/mdview/blob/main/USAGE.md
+    url: https://github.com/panan0417-dot/hushmd/blob/main/USAGE.md
     about: Shortcuts, feature list, and the security model.
   - name: Roadmap
-    url: https://github.com/panan0417-dot/mdview/blob/main/ROADMAP.md
+    url: https://github.com/panan0417-dot/hushmd/blob/main/ROADMAP.md
     about: What is planned, what is explicitly not planned, and why.
   - name: Contributing guide
-    url: https://github.com/panan0417-dot/mdview/blob/main/CONTRIBUTING.md
+    url: https://github.com/panan0417-dot/hushmd/blob/main/CONTRIBUTING.md
     about: The four rules, code layout, and how to test a change.

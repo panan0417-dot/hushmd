@@ -1,4 +1,4 @@
-# Contributing to MDView
+# Contributing to hushmd
 
 Thanks for taking the time. This project is intentionally small, so the bar for changes is less about size and more about fit.
 
@@ -16,8 +16,8 @@ Every change has to keep these true:
 There is nothing to install.
 
 ```bash
-git clone https://github.com/panan0417-dot/mdview.git
-cd mdview
+git clone https://github.com/panan0417-dot/hushmd.git
+cd hushmd
 ```
 
 Then either double-click `index.html`, or serve the folder so `?file=` and folder navigation work:

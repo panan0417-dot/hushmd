@@ -1,4 +1,4 @@
-# mdview
+# hushmd
 
 **A Simple, Fast & Private Markdown Viewer**
 
@@ -8,9 +8,9 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-mdview is a lightweight, browser-based Markdown viewer designed for everyone. Whether you're reading documentation, technical notes, README files, or personal knowledge bases, mdview makes viewing Markdown documents simple and enjoyable.
+hushmd is a lightweight, browser-based Markdown viewer designed for everyone. Whether you're reading documentation, technical notes, README files, or personal knowledge bases, hushmd makes viewing Markdown documents simple and enjoyable.
 
-### ✨ Why mdview?
+### ✨ Why hushmd?
 
 - 💚 **Free & Open Source** — MIT licensed. Fork it, ship it, no strings.
 - ⚡ **No Installation Required** — Double-click `index.html`. No installer, no package manager, no config file.
@@ -27,7 +27,7 @@ No complicated setup. No unnecessary features. Just a better way to read Markdow
 
 Four core files, roughly 130 KB in total, all plain readable code you can audit. No build step, no `node_modules`, no external scripts or analytics — copy the folder onto a USB stick and it opens on any machine with a browser.
 
-![mdview demo](docs/demo.gif)
+![hushmd demo](docs/demo.gif)
 
 ---
 
@@ -134,7 +134,7 @@ Since it is a purely static page, it also runs on GitHub Pages or any static hos
 | [USAGE.md](USAGE.md) | Full manual: every feature, the security model, all shortcuts |
 | [ROADMAP.md](ROADMAP.md) | What is planned, what is deliberately not planned, and why |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | The four rules, code layout, how to test a change |
-| [Issues](https://github.com/panan0417-dot/mdview/issues/new/choose) | Bug reports and feature requests use structured templates |
+| [Issues](https://github.com/panan0417-dot/hushmd/issues/new/choose) | Bug reports and feature requests use structured templates |
 
 The project holds four rules: **zero dependencies, no build step, no network by default, sanitize before render.** Changes that break one of them need a good argument, not just a patch.
 

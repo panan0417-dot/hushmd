@@ -1,6 +1,6 @@
 # Roadmap
 
-MDView stays deliberately small: four core files, no build step, no dependencies, no network access. Anything that would break those constraints belongs in a fork, not here.
+hushmd stays deliberately small: four core files, no build step, no dependencies, no network access. Anything that would break those constraints belongs in a fork, not here.
 
 ## Now — v1.x maintenance
 

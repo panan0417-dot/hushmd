@@ -1,6 +1,6 @@
 # Release Notes · v2.4
 
-A quick tour of what MDView renders. This document exists purely to show typography, code, tables and callouts.
+A quick tour of what hushmd renders. This document exists purely to show typography, code, tables and callouts.
 
 ## Highlights
 

@@ -1,4 +1,4 @@
-# mdview · 本地 Markdown 阅读器
+# hushmd · 本地 Markdown 阅读器
 
 [English](README.md) | **简体中文**
 
@@ -10,7 +10,7 @@
 ![offline](https://img.shields.io/badge/works-offline-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-### ✨ 为什么选择 mdview
+### ✨ 为什么选择 hushmd
 
 - 💚 **免费开源** — MIT 许可，随便 fork、随便分发，没有附加条件。
 - ⚡ **免安装** — 双击 `index.html` 即可。没有安装包、没有包管理器、没有配置文件。
@@ -20,7 +20,7 @@
 
 代码一共 4 个核心文件、约 130 KB，全部可读可审计。没有构建步骤，没有 `node_modules`，没有外链脚本和统计代码——把它拷到 U 盘里，在任何一台装了浏览器的机器上都能直接打开。
 
-![MDView 演示](docs/demo.gif)
+![hushmd 演示](docs/demo.gif)
 
 ---
 
@@ -125,7 +125,7 @@ python -m http.server 8765
 | [USAGE.md](USAGE.md) | 完整手册：全部功能、安全模型、所有快捷键 |
 | [ROADMAP.md](ROADMAP.md) | 已计划什么、明确不做什么、以及原因 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 四条硬性约束、代码结构、如何验证改动 |
-| [Issues](https://github.com/panan0417-dot/mdview/issues/new/choose) | 缺陷与需求都走结构化模板 |
+| [Issues](https://github.com/panan0417-dot/hushmd/issues/new/choose) | 缺陷与需求都走结构化模板 |
 
 项目有四条硬性约束：**零依赖、无构建步骤、默认不联网、渲染前先消毒**。要打破其中任何一条，需要的是论证，而不是补丁。
 

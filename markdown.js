@@ -1,5 +1,5 @@
 /*!
- * MDView · markdown.js
+ * hushmd · markdown.js
  * 零依赖的 Markdown -> HTML 解析器（GFM 常用子集）+ 语法高亮 + 输出消毒。
  * 全程在本地浏览器内运行，不产生任何网络请求。
  *
@@ -1018,7 +1018,7 @@
     }
     var t0 = Date.now();
     render(new Array(400).join('段落 **强调** `code`\n\n```py\nprint(1)\n```\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n- [x] 项\n'), {});
-    return 'MDView 解析器 v' + VERSION + ' · ' + pass + '/' + cases.length + ' 通过\n' +
+    return 'hushmd 解析器 v' + VERSION + ' · ' + pass + '/' + cases.length + ' 通过\n' +
       rows.join('\n') + '\n压力样本耗时: ' + (Date.now() - t0) + ' ms';
   }
 

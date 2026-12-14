@@ -1,4 +1,4 @@
-# MDView — User Manual
+# hushmd — User Manual
 
 [English](USAGE.md) | [简体中文](README.zh-CN.md)
 

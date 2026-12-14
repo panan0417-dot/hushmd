@@ -1,4 +1,4 @@
-/* MDView · app.js
+/* hushmd · app.js
  * 界面逻辑：打开 / 拖放文件、多标签、文件夹树、大纲、查找、导出、设置。
  * 零依赖、零网络请求（除非你在设置里主动开启 Mermaid 图表）。
  */
@@ -15,8 +15,8 @@
   var MAX_STORE = 900000;          // 最近文件正文缓存上限（字符）
   var SEQ = 0;
 
-  var PREF_KEY = 'mdview.prefs.v1';
-  var REC_KEY = 'mdview.recent.v1';
+  var PREF_KEY = 'hushmd.prefs.v1';
+  var REC_KEY = 'hushmd.recent.v1';
 
   var DEFAULTS = {
     theme: 'auto', fontsize: 16, lineheight: 175, width: 'normal', cjk: 'sans', code: 'lines',
@@ -222,7 +222,7 @@
   }
 
   function welcome() {
-    $('#article').innerHTML = '<div class="welcome"><h2>MDView</h2>' +
+    $('#article').innerHTML = '<div class="welcome"><h2>hushmd</h2>' +
       '<p>本地 Markdown 阅读器：解析、渲染、导出都只在这台机器上完成。</p>' +
       '<ul><li>拖一个 <code>.md</code> 文件到窗口，或按 <kbd>Ctrl O</kbd> 选择文件</li>' +
       '<li><kbd>Ctrl Shift O</kbd> 打开整个文件夹，可点击左侧文件树浏览、支持相对路径图片</li>' +
@@ -446,12 +446,12 @@
   function saveSession() {
     try {
       var s = { names: docs.map(function (d) { return d.name; }), active: cur() ? cur().name : '' };
-      localStorage.setItem('mdview.session', JSON.stringify(s));
+      localStorage.setItem('hushmd.session', JSON.stringify(s));
     } catch (e) { }
   }
   function restoreSession() {
     var name = '';
-    try { name = JSON.parse(localStorage.getItem('mdview.session') || '{}').active || ''; } catch (e) { }
+    try { name = JSON.parse(localStorage.getItem('hushmd.session') || '{}').active || ''; } catch (e) { }
     var hit = null;
     for (var i = 0; i < recent.length; i++) if (recent[i].name === name && recent[i].text) { hit = recent[i]; break; }
     if (!hit) hit = recent.filter(function (r) { return r.text; })[0] || null;
