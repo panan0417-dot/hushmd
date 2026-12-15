@@ -5,9 +5,10 @@
 ## 下载
 
 - **网页版（免安装）：** <https://panan0417-dot.github.io/hushmd/>
-- **Windows x64：** [hushmd_x64.msix](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix) · [`.msix64` 别名](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix64)
+- **Windows 安装包（推荐）：** [hushmd_x64.msi](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd_x64.msi) — 安装到 `Program Files\hushmd`，并创建开始菜单和桌面快捷方式。
+- **Windows 应用包：** [hushmd_x64.msix](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix) · [`.msix64` 别名](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix64)
 
-MSIX 使用自签名测试证书（[hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd.cer)）。侧载前请信任该证书，或开启 Windows 开发者模式。包内只是同一套本地文件，安装后仍是用默认浏览器打开 `index.html`。
+两个安装包都使用自签名测试证书（[hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd.cer)）。如果被 SmartScreen 拦截，请先信任该证书。包内只是同一套本地文件，安装后仍是用默认浏览器打开 `index.html`。
 
 **一个简单、快速、注重隐私的 Markdown 阅读器。**
 

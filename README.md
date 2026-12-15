@@ -11,9 +11,10 @@
 ## Download
 
 - **Web (no install):** <https://panan0417-dot.github.io/hushmd/>
-- **Windows x64:** [hushmd_x64.msix](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix) · [`.msix64` alias](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix64)
+- **Windows installer (recommended):** [hushmd_x64.msi](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd_x64.msi) — installs to `Program Files\hushmd` and adds Start Menu / Desktop shortcuts.
+- **Windows app package:** [hushmd_x64.msix](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix) · [`.msix64` alias](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix64)
 
-The MSIX is signed with a self-signed test certificate ([hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd.cer)). To sideload it, trust that certificate or enable Developer Mode first. The package only wraps the same local files and opens `index.html` in your default browser.
+Both packages are signed with a self-signed test certificate ([hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd.cer)). If SmartScreen blocks the install, trust that certificate first. Either package only wraps the same local files and opens `index.html` in your default browser.
 
 hushmd is a lightweight, browser-based Markdown viewer designed for everyone. Whether you're reading documentation, technical notes, README files, or personal knowledge bases, hushmd makes viewing Markdown documents simple and enjoyable.
 
