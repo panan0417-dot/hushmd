@@ -2,6 +2,13 @@
 
 [English](README.md) | **简体中文**
 
+## 下载
+
+- **网页版（免安装）：** <https://panan0417-dot.github.io/hushmd/>
+- **Windows x64：** [hushmd_x64.msix](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix) · [`.msix64` 别名](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix64)
+
+MSIX 使用自签名测试证书（[hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd.cer)）。侧载前请信任该证书，或开启 Windows 开发者模式。包内只是同一套本地文件，安装后仍是用默认浏览器打开 `index.html`。
+
 **一个简单、快速、注重隐私的 Markdown 阅读器。**
 
 一个纯前端的 Markdown 阅读器：双击 `index.html` 就能用，不需要安装、不需要联网、没有任何第三方依赖。
