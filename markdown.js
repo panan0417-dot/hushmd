@@ -12,6 +12,25 @@
 
   var VERSION = '1.0.0';
 
+  var FALLBACK = {
+    'md.htmlRemoved': '文档中的 HTML 标签 <{tag}> 已被移除',
+    'md.badImage': '已拦截不安全的图片地址',
+    'md.badLink': '已拦截不安全链接：{url}',
+    'md.mermaidNote': 'Mermaid 图表按图表模式渲染（需在设置中开启，且会加载外部 CDN）',
+    'md.back': '回到正文',
+    'md.headingLink': '段落链接',
+    'md.parseError': '解析出错，已按纯文本显示',
+    'md.parseException': '解析异常：{msg}',
+    'code.copy': '复制',
+    'code.line': '行',
+    'code.lines': '行',
+    'st.pass': '通过',
+    'st.stress': '压力样本耗时'
+  };
+  var L = function (key, vars) {
+    return global.I18N && global.I18N.t ? global.I18N.t(key, vars) : (FALLBACK[key] || key);
+  };
+
   /* =====================================================================
    * 1. 基础工具
    * =================================================================== */
@@ -494,7 +513,7 @@
       s = s.replace(RE_TAG, function (m) {
         var cleaned = sanitizeTag(m);
         if (cleaned === '' && /script|style|iframe|object|embed|form|link|meta/i.test(m)) {
-          ctx.notes.push('文档中的 HTML 标签 <' + (/<\/?([A-Za-z]+)/.exec(m) || [, ''])[1] + '> 已被移除');
+          ctx.notes.push(L('md.htmlRemoved', { tag: (/<\/?([A-Za-z]+)/.exec(m) || [, ''])[1] }));
         }
         return keep(buf, cleaned);
       });
@@ -503,7 +522,7 @@
     /* 4. 图片 */
     s = s.replace(RE_IMG, function (m, alt, src, t1, t2) {
       var url = safeUrl(src, true);
-      if (!url) { ctx.notes.push('已拦截不安全的图片地址'); return escapeHtml(''); }
+      if (!url) { ctx.notes.push(L('md.badImage')); return escapeHtml(''); }
       return keep(buf, '<img loading="lazy" src="' + escapeHtml(resolveRef(url, ctx)) + '" alt="' + escapeHtml(plainText(alt)) + '"' +
         (t1 || t2 ? ' title="' + escapeHtml(t1 || t2) + '"' : '') + '>');
     });
@@ -518,7 +537,7 @@
         target = ctx.refs[key];
       }
       var safe = safeUrl(target, false);
-      if (!safe) { ctx.notes.push('已拦截不安全链接：' + plainText(target).slice(0, 30)); safe = '#'; }
+      if (!safe) { ctx.notes.push(L('md.badLink', { url: plainText(target).slice(0, 30) })); safe = '#'; }
       var title = t1 || t2 || '';
       var inner = inline(label, ctx);
       var external = /^[a-z][a-z0-9+.\-]*:/i.test(safe) && !/^#/.test(safe);
@@ -620,7 +639,7 @@
     var label = (raw && raw[1].toLowerCase() === 'mermaid') ? 'mermaid' : lang;
     if (label === 'mermaid') {
       if (ctx.opts.mermaid) return '<div class="cb mermaid-src" data-code="' + escapeHtml(code) + '"><pre><code>' + escapeHtml(code) + '</code></pre></div>';
-      ctx.notes.push('Mermaid 图表按图表模式渲染（需在设置中开启，且会加载外部 CDN）');
+      ctx.notes.push(L('md.mermaidNote'));
       return '<div class="cb" data-lang="mermaid"><div class="cb-hd"><span class="cb-label">mermaid</span></div><pre><code>' + escapeHtml(code) + '</code></pre></div>';
     }
     var n = code.split('\n').length;
@@ -629,8 +648,8 @@
     var name = LANG_LABEL[lang] != null ? LANG_LABEL[lang] : lang;
     return '<div class="cb"' + (lang && lang !== 'plain' ? ' data-lang="' + escapeHtml(lang) + '"' : '') + '>' +
       '<div class="cb-hd"><span class="cb-label">' + escapeHtml(name || '') + '</span>' +
-      '<span class="cb-lines">' + n + ' 行</span>' +
-      '<button type="button" class="cb-copy" data-code="' + escapeHtml(code) + '">复制</button></div>' +
+      '<span class="cb-lines">' + n + ' ' + L(n === 1 ? 'code.line' : 'code.lines') + '</span>' +
+      '<button type="button" class="cb-copy" data-code="' + escapeHtml(code) + '">' + L('code.copy') + '</button></div>' +
       '<div class="cb-body"><pre class="cb-gut" aria-hidden="true">' + gut + '</pre>' +
       '<pre class="cb-code"><code>' + highlight(code, lang) + '</code></pre></div></div>';
   }
@@ -646,7 +665,7 @@
       nums = '<span class="hnum">' + ctx.counters.slice(0, level).filter(function (v) { return v; }).join('.') + '</span>';
     }
     return '<h' + level + (id ? ' id="' + escapeHtml(id) + '"' : '') + ' class="h">' +
-      '<a class="hlink" href="#' + escapeHtml(id || '') + '" aria-label="段落链接">#</a>' + nums +
+      '<a class="hlink" href="#' + escapeHtml(id || '') + '" aria-label="' + L('md.headingLink') + '">#</a>' + nums +
       '<span class="htext">' + inner + '</span></h' + level + '>';
   }
 
@@ -918,7 +937,7 @@
       var id = ids[i];
       if (ctx.fnOrder.indexOf(id) < 0) ctx.fnOrder.push(id);
       var lines = ctx.fnDefs[id].slice();
-      var back = ' <a class="fnback" href="#fnref-' + escapeHtml(id) + '" title="回到正文">\u21a9</a>';
+      var back = ' <a class="fnback" href="#fnref-' + escapeHtml(id) + '" title="' + L('md.back') + '">\u21a9</a>';
       html += '<li id="fn-' + escapeHtml(id) + '">' + blocks(lines, ctx).replace(/<\/p>$/, back + '</p>') + '</li>';
     }
     return html + '</ol></section>';
@@ -1004,8 +1023,8 @@
       collectFootnotes(lines, ctx);
       html = blocks(lines, ctx) + renderFootnotes(ctx);
     } catch (e) {
-      html = '<div class="parse-error"><b>解析出错，已按纯文本显示</b><pre>' + escapeHtml(String(src)) + '</pre></div>';
-      ctx.notes.push('解析异常：' + (e && e.message ? e.message : e));
+      html = '<div class="parse-error"><b>' + L('md.parseError') + '</b><pre>' + escapeHtml(String(src)) + '</pre></div>';
+      ctx.notes.push(L('md.parseException', { msg: e && e.message ? e.message : e }));
     }
     return { html: html, toc: ctx.toc, notes: dedupe(ctx.notes) };
   }
@@ -1049,12 +1068,12 @@
       var out = c[0] === 'HTML 允许' ? render(c[1], { html: true }).html : render(c[1]).html;
       var ok = out.indexOf(c[2]) >= 0 ? c[3] === 1 : c[3] === 0;
       if (ok) pass++;
-      rows.push((ok ? '  OK  ' : ' FAIL ') + c[0] + ' (' + c[2].slice(0, 26) + ')');
+      rows.push((ok ? '  OK  ' : ' FAIL ') + L('st.case.' + i) + ' (' + c[2].slice(0, 26) + ')');
     }
     var t0 = Date.now();
     render(new Array(400).join('段落 **强调** `code`\n\n```py\nprint(1)\n```\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n- [x] 项\n'), {});
-    return 'hushmd 解析器 v' + VERSION + ' · ' + pass + '/' + cases.length + ' 通过\n' +
-      rows.join('\n') + '\n压力样本耗时: ' + (Date.now() - t0) + ' ms';
+    return 'hushmd parser v' + VERSION + ' · ' + pass + '/' + cases.length + ' ' + L('st.pass') + '\n' +
+      rows.join('\n') + '\n' + L('st.stress') + ': ' + (Date.now() - t0) + ' ms';
   }
 
   global.MDV = {

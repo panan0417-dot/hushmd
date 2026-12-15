@@ -14,6 +14,7 @@ A lightweight Markdown reader contained in a single folder: double-click `index.
 | `styles.css` | Styling | Light/dark themes, typography, code highlighting palette |
 | `markdown.js` | Parser | Hand-written: Markdown → HTML, syntax highlighting, sanitizing |
 | `app.js` | Interaction | File opening, tabs, outline, find, export, settings |
+| `i18n.js` | Localization | English / Chinese string tables, language switching and persistence |
 | `start-server.bat` | Optional | Starts `http://127.0.0.1:8765` on Windows and opens the page (for `?file=` preview and folder navigation) |
 | `docs/release-notes.md` | Sample | Demo document used for the screenshots |
 
@@ -23,6 +24,7 @@ A lightweight Markdown reader contained in a single folder: double-click `index.
 |---|---|
 | Opening | Drag a `.md` file onto the window · `Ctrl+O` to pick a file · `Ctrl+Shift+O` to pick a folder · or paste text straight in |
 | Multiple documents | Tab list on the left, `Alt+←/→` to switch, `Ctrl+W` to close, unsaved marker in the status bar |
+| Bilingual interface | English and 简体中文; switch in the sidebar footer or Preferences, no reload needed |
 | Views | Rendered / split (source left, preview right, scroll-synced) / source only, cycle with `Ctrl+E` |
 | Outline | Heading hierarchy extracted automatically, click to jump, current position highlighted while scrolling (`Ctrl+K` toggles the panel) |
 | Find | `Ctrl+F` highlights matches in the article, `Enter` / `Shift+Enter` to step through them |
@@ -57,7 +59,8 @@ ATX / Setext headings, paragraphs and line breaks, `**bold**` / `*italic*` / `~~
 1. Double-click `index.html`.
 2. Drag any `.md` file onto the window.
 3. `Ctrl+F` to search, `Ctrl+K` for the outline, `Ctrl+P` to print as PDF, `Ctrl+Shift+D` to switch theme.
-4. To read a whole documentation folder: `Ctrl+Shift+O`, pick the folder, then click files in the left-hand tree. Relative-path images work, and `.md` links between documents are clickable.
+4. To switch the interface language, click `中文 / EN` in the sidebar footer, or open **Preferences → Interface language**. The choice is saved locally and applies immediately.
+5. To read a whole documentation folder: `Ctrl+Shift+O`, pick the folder, then click files in the left-hand tree. Relative-path images work, and `.md` links between documents are clickable.
 
 > [!TIP]
 > Chrome / Edge have the fullest feature set (they can write back to the original file). Firefox / Safari work too, but saving goes through the download path. To enable `?file=` read-only preview (e.g.

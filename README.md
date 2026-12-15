@@ -16,7 +16,8 @@ hushmd is a lightweight, browser-based Markdown viewer designed for everyone. Wh
 - ⚡ **No Installation Required** — Double-click `index.html`. No installer, no package manager, no config file.
 - 🔌 **Offline First** — Not a single network request under `file://`. Works on a plane, in a vault, off a USB stick.
 - 🔒 **Privacy Friendly** — Documents are parsed in your browser and never uploaded. No analytics, no telemetry.
-- 📦 **Zero Dependencies** — No framework, no CDN, no build step. Four files you can read end to end.
+- 📦 **Zero Dependencies** — No framework, no CDN, no build step. Five files you can read end to end.
+- 🌍 **Bilingual UI** — English and 简体中文, switched instantly and remembered locally.
 
 ### 🎯 Our Mission
 
@@ -25,7 +26,7 @@ No complicated setup. No unnecessary features. Just a better way to read Markdow
 
 ---
 
-Four core files, roughly 130 KB in total, all plain readable code you can audit. No build step, no `node_modules`, no external scripts or analytics — copy the folder onto a USB stick and it opens on any machine with a browser.
+Five core files, roughly 145 KB in total, all plain readable code you can audit. No build step, no `node_modules`, no external scripts or analytics — copy the folder onto a USB stick and it opens on any machine with a browser.
 
 ![hushmd demo](docs/demo.gif)
 
@@ -39,7 +40,11 @@ Four core files, roughly 130 KB in total, all plain readable code you can audit.
 | **Dark theme** | **Outline panel** |
 | ![Dark theme](docs/screenshot-dark.png) | ![Outline](docs/screenshot-outline.png) |
 
-> The interface is currently Chinese-only. See [ROADMAP.md](ROADMAP.md) — an English UI is the next item.
+**English interface:**
+
+![English UI](docs/screenshot-english.png)
+
+The interface speaks **English and 简体中文**. Switch instantly with the `中文 / EN` button in the sidebar footer, or from **Preferences → Interface language**. The choice is remembered across sessions.
 
 ---
 
@@ -71,6 +76,7 @@ To read a whole folder of docs: press `Ctrl+Shift+O`, then click files in the le
 | Callouts | `> [!NOTE]` `[!TIP]` `[!WARNING]` `[!IMPORTANT]` `[!CAUTION]` |
 | Images | Click to zoom; with a folder open, relative paths like `![](./img/a.png)` resolve |
 | Appearance | Font size, line height, page width, CJK font family (sans / serif / mono), theme — settings persist locally |
+| Language | English / 简体中文 interface; switch from the sidebar or Preferences, no reload |
 
 ## Project structure
 
@@ -80,6 +86,7 @@ To read a whole folder of docs: press `Ctrl+Shift+O`, then click files in the le
 | `styles.css` | Light/dark themes, typography, code highlighting palette |
 | `markdown.js` | Hand-written parser: Markdown → HTML, syntax highlighting, sanitizing |
 | `app.js` | Interaction: file opening, tabs, outline, find, export, settings |
+| `i18n.js` | Bilingual string tables, language detection, switching and persistence |
 | `start-server.bat` | Optional Windows helper. Starts a local server at `http://127.0.0.1:8765` and opens the page (enables `?file=` preview and folder navigation) |
 | `USAGE.md` | Full user manual |
 | `docs/` | Screenshots, demo GIF, and `release-notes.md` — the sample document used for them |
@@ -98,7 +105,7 @@ ATX / Setext headings, paragraphs and line breaks, `**bold**` / `*italic*` / `~~
 | XSS | All text is HTML-escaped first; `<script>`, inline event handlers and `javascript:` links in documents are blocked or shown as plain text; embedded HTML is not executed by default |
 | Link protocols | Allowlist: `http(s)`, `mailto`, `tel`, `ftp` and relative paths; `data:` only for bitmap images |
 | File access | Only files and folders you explicitly pick; no background scanning; relative image paths live in memory for the session only |
-| Data retention | Settings and the "recent" list stay in browser `localStorage` and are never uploaded; both can be cleared |
+| Data retention | Settings, language choice and the "recent" list stay in browser `localStorage` and are never uploaded; all can be cleared |
 | Dependencies | Zero dependencies, no build step — the source is directly auditable (the settings panel ships 19 parser self-checks) |
 
 ## Keyboard shortcuts
@@ -136,7 +143,7 @@ Since it is a purely static page, it also runs on GitHub Pages or any static hos
 | [CONTRIBUTING.md](CONTRIBUTING.md) | The four rules, code layout, how to test a change |
 | [Issues](https://github.com/panan0417-dot/hushmd/issues/new/choose) | Bug reports and feature requests use structured templates |
 
-The project holds four rules: **zero dependencies, no build step, no network by default, sanitize before render.** Changes that break one of them need a good argument, not just a patch.
+The project holds four rules: **zero dependencies, no build step, no network by default, sanitize before render.** New UI text must be added to both dictionaries in `i18n.js`. Changes that break one of them need a good argument, not just a patch.
 
 ## License
 

@@ -31,17 +31,19 @@ python -m http.server 8765
 
 | File | What lives there |
 |---|---|
-| `markdown.js` | The parser, exposed as a `MD` namespace: `MD.render(text, opts)`, `MD.selftest()`. Pure functions, no DOM access. |
+| `markdown.js` | The parser, exposed as an `MDV` namespace: `MDV.render(text, opts)`, `MDV.selftest()`. Pure functions, no DOM access. |
 | `app.js` | Everything interactive, wrapped in one IIFE: document store, tabs, outline, find, export, settings, keyboard handling. |
 | `styles.css` | Theme variables at the top (`:root` and `[data-theme="dark"]`), then layout, then article typography. |
 | `index.html` | Markup only. No inline scripts. |
+| `i18n.js` | English / Chinese string tables and the language toggle. No DOM template logic. |
 
 Style notes:
 
 - ES5 syntax throughout — `var`, function expressions, no arrow functions. This keeps the file readable in old browsers and matches the existing code.
 - Browser APIs such as `fetch`, `URLSearchParams` and `classList` are fine.
 - Indent 2 spaces. Comments in English.
-- New UI strings go in `index.html` where possible; strings built in `app.js` (toasts, menu labels) should be easy to find in one place.
+- Every user-visible string needs a key in **both** dictionaries in `i18n.js`. Static markup uses `data-i18n*` attributes; dynamic text (toasts, status bar, parser notes) calls `tr('key')` from `app.js` or `L('key')` from `markdown.js`.
+- Never hard-code a translated sentence in `app.js` or `markdown.js`; add the key instead, and keep the two dictionaries the same size.
 
 ## Testing
 
@@ -49,7 +51,7 @@ There is no test runner. Instead:
 
 1. Open the app, press `Ctrl+,` (Settings), click **Run self-test**. All assertions must pass.
 2. If you changed the parser, add an assertion to `MD.selftest()` that would have failed before your change.
-3. Manually check the four views (rendered / split / source), both themes, and one document with a code block, a table and a task list.
+3. Manually check the three views (rendered / split / source), both themes, both languages, and one document with a code block, a table and a task list.
 
 A useful fixture is `docs/release-notes.md` — it exercises headings, callouts, code, a table and checkboxes.
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-hushmd stays deliberately small: four core files, no build step, no dependencies, no network access. Anything that would break those constraints belongs in a fork, not here.
+hushmd stays deliberately small: five local files, no build step, no dependencies, no network access. Anything that would break those constraints belongs in a fork, not here.
 
 ## Now — v1.x maintenance
 
@@ -10,11 +10,11 @@ hushmd stays deliberately small: four core files, no build step, no dependencies
 - [x] Export to standalone HTML, copy as rich text, print to PDF
 - [x] 19-assertion self-test in the settings panel
 - [x] Inline footnote references (`[^1]`) render as numbered superscripts — definitions are now pre-collected before blocks are rendered
+- [x] Bilingual interface (English / 简体中文) with an instant, remembered language toggle
 - [ ] Keep the parser honest: more edge cases in the self-test suite
 
 ## Next — v1.2
 
-- [ ] **English UI.** The interface is currently Chinese-only. Adding a string table and a language toggle is the single biggest change for non-Chinese users.
 - [ ] **Search across open documents**, not just within the active one.
 - [ ] **Recent list pruning** and a visible indicator when `localStorage` quota is hit.
 - [ ] Keyboard-only navigation of the folder tree (currently mouse-driven).

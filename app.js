@@ -8,6 +8,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var MD = window.MDV;
+  var tr = function (k, v) { return window.I18N.t(k, v); };
 
   var DOC_RE = /\.(md|markdown|mdown|mkd|mdx)$/i;
   var OTHER_RE = /\.(txt|json|jsonc|ya?ml|toml|ini|log|csv|tsv|html?|xml|css|js|mjs|cjs|ts|tsx|jsx|py|go|rs|java|kt|c|h|cpp|hpp|cs|sh|bash|ps1|bat|cmd|sql|md)$/i;
@@ -28,22 +29,11 @@
   };
 
   var SHORTCUTS = [
-    ['Ctrl O', '打开文件或文件夹'],
-    ['Ctrl Shift O', '打开一个文件夹（左侧显示文件树）'],
-    ['Ctrl S', '保存（有写入权限时写回原文件，否则下载）'],
-    ['Ctrl N', '新建空白文档（可直接粘贴文本）'],
-    ['Ctrl F', '在当前文档中查找'],
-    ['Ctrl P', '打印 / 另存为 PDF'],
-    ['Ctrl B', '显示 / 隐藏侧栏'],
-    ['Ctrl K', '侧栏在「文件」和「大纲」之间切换'],
-    ['Ctrl E', '渲染 / 分屏 / 源码 三态循环'],
-    ['Ctrl Shift D', '浅色 / 深色 / 跟随系统 循环'],
-    ['Ctrl ,', '设置'],
-    ['Alt ← →', '上一个 / 下一个标签'],
-    ['Ctrl W', '关闭当前标签'],
-    ['1 / 2 / 3', '渲染 / 分屏 / 源码（不按住修饰键时）'],
-    ['G g / G t', '跳到文档开头 / 大纲'],
-    ['?', '显示本表']
+    ['Ctrl O', 'open'], ['Ctrl Shift O', 'openFolder'], ['Ctrl S', 'save'],
+    ['Ctrl N', 'new'], ['Ctrl F', 'find'], ['Ctrl P', 'print'],
+    ['Ctrl B', 'side'], ['Ctrl K', 'toc'], ['Ctrl E', 'view'],
+    ['Ctrl Shift D', 'theme'], ['Ctrl ,', 'settings'], ['Alt ← →', 'tabs'],
+    ['Ctrl W', 'close'], ['1 / 2 / 3', 'digits'], ['G g / G t', 'jump'], ['?', 'help']
   ];
 
   /* =============== 状态 =============== */
@@ -74,9 +64,9 @@
   function loadFromUrl() {
     var q = new URLSearchParams(location.search).get('file');
     if (!q || !/^https?:$/.test(location.protocol)) return;
-    if (q.indexOf('//') === 0 || /^[a-z][a-z0-9+.\-]*:/i.test(q)) { toast('已忽略外部 file 参数'); return; }
+    if (q.indexOf('//') === 0 || /^[a-z][a-z0-9+.\-]*:/i.test(q)) { toast(tr('toast.externalParam')); return; }
     var url = new URL(q, location.href);
-    if (url.origin !== location.origin) { toast('已拒绝跨站 file 参数'); return; }
+    if (url.origin !== location.origin) { toast(tr('toast.crossParam')); return; }
     fetch(url.href).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.text();
@@ -86,7 +76,7 @@
       if (existing) { open(existing.id); }
       else addDoc({ name: name, path: url.pathname, text: t, isMd: DOC_RE.test(name) || !/\.(html?)$/i.test(name) });
       if (location.hash) setTimeout(function () { scrollToHash(location.hash); }, 80);
-    }).catch(function (e) { toast('无法读取 ?file=' + q + '：' + e.message); });
+    }).catch(function (e) { toast(tr('toast.paramFail', { q: q, msg: e.message })); });
   }
 
   function scrollToHash(hash) {
@@ -158,7 +148,7 @@
 
   function addDoc(o) {
     var d = {
-      id: ++SEQ, name: o.name || '未命名.md', path: o.path || '', text: o.text || '',
+      id: ++SEQ, name: o.name || tr('doc.untitled'), path: o.path || '', text: o.text || '',
       handle: o.handle || null, dirty: false, isMd: o.isMd !== false, toc: [], notes: [], y: 0
     };
     docs.push(d);
@@ -223,13 +213,13 @@
 
   function welcome() {
     $('#article').innerHTML = '<div class="welcome"><h2>hushmd</h2>' +
-      '<p>本地 Markdown 阅读器：解析、渲染、导出都只在这台机器上完成。</p>' +
-      '<ul><li>拖一个 <code>.md</code> 文件到窗口，或按 <kbd>Ctrl O</kbd> 选择文件</li>' +
-      '<li><kbd>Ctrl Shift O</kbd> 打开整个文件夹，可点击左侧文件树浏览、支持相对路径图片</li>' +
-      '<li>直接粘贴文本也可以阅读（<kbd>Ctrl N</kbd> 新建空白）</li>' +
-      '<li>内置 19 项解析自检：<kbd>Ctrl ,</kbd> → 运行自检</li></ul></div>';
-    $('#toc').innerHTML = '<p class="empty">打开文档后在这里显示标题大纲。</p>';
-    $('#doctitle').textContent = '未打开文档';
+      '<p>' + tr('welcome.lead') + '</p><ul>' +
+      '<li>' + tr('welcome.1') + '</li>' +
+      '<li>' + tr('welcome.2') + '</li>' +
+      '<li>' + tr('welcome.3') + '</li>' +
+      '<li>' + tr('welcome.4') + '</li></ul></div>';
+    $('#toc').innerHTML = '<p class="empty">' + tr('empty.toc') + '</p>';
+    $('#doctitle').textContent = tr('doc.none');
     $('#docsub').textContent = '';
     spy = [];
   }
@@ -258,8 +248,7 @@
   function watchImg(img) {
     img.addEventListener('error', function () {
       img.classList.add('miss');
-      img.title = '无法加载图片：' + (img.getAttribute('src') || '') +
-        '\n若是文档内的相对路径，请用「打开文件夹」(Ctrl Shift O) 载入它所在目录';
+      img.title = tr('img.fail', { src: img.getAttribute('src') || '' });
     }, { once: true });
   }
 
@@ -289,7 +278,7 @@
     }
     var isMd = DOC_RE.test(name);
     if (file.size > 8000000) {
-      toast('文件大于 8MB，可能渲染较慢');
+      toast(tr('toast.bigFile'));
     }
     var done = function (text) {
       if (!isMd && /\.(html?)$/i.test(name)) {
@@ -304,7 +293,7 @@
   function readFallback(file, cb, name, path, handle) {
     var fr = new FileReader();
     fr.onload = function () { cb(String(fr.result)); };
-    fr.onerror = function () { toast('读取失败：' + name); };
+    fr.onerror = function () { toast(tr('toast.readFail', { name: name })); };
     fr.readAsText(file, 'utf-8');
   }
 
@@ -324,8 +313,8 @@
       openedAny = true;
       if (x.webkitRelativePath) break;          // 文件夹模式只自动打开第一个文档
     }
-    if (openedFolder) toast('已加载文件夹「' + folderRoot + '」，共 ' + Object.keys(assetMap).length + ' 个文件');
-    else if (!openedAny) toast('这些文件不是可预览的文本/Markdown');
+    if (openedFolder) toast(tr('toast.folderLoaded', { name: folderRoot, n: Object.keys(assetMap).length }));
+    else if (!openedAny) toast(tr('toast.notText'));
     paintTree();
   }
 
@@ -339,16 +328,16 @@
     var box = $('#tabs');
     box.innerHTML = '';
     if (!docs.length) {
-      box.innerHTML = '<p class="empty">还没有打开的文件。</p>';
+      box.innerHTML = '<p class="empty">' + tr('empty.tabs') + '</p>';
       return;
     }
     docs.forEach(function (d) {
       var el = document.createElement('div');
       el.className = 'tnode' + (d.id === activeId ? ' is-on' : '') + (d.dirty ? ' unsaved' : '');
-      el.title = (d.path || d.name) + (d.dirty ? ' · 未保存' : '');
+      el.title = (d.path || d.name) + (d.dirty ? ' · ' + tr('dirty') : '');
       var dot = document.createElement('span'); dot.className = 'dot';
       var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = d.name;
-      var x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.title = '关闭 (Ctrl W)';
+      var x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.title = tr('tab.close');
       x.onclick = function (e) { e.stopPropagation(); closeDoc(d.id); };
       el.appendChild(dot); el.appendChild(nm); el.appendChild(x);
       el.onclick = function () { open(d.id); };
@@ -361,7 +350,7 @@
     box.innerHTML = '';
     var keys = Object.keys(assetMap);
     if (!keys.length) {
-      box.innerHTML = '<p class="empty">未选择文件夹。<br>用「打开文件夹」浏览整个目录，或直接把文件拖进窗口。</p>';
+      box.innerHTML = '<p class="empty">' + tr('empty.folder') + '</p>';
       return;
     }
     var dirs = Object.create(null);
@@ -374,14 +363,14 @@
       (dirs[dir] = dirs[dir] || []).push({ rel: rel, name: parts[parts.length - 1] });
     });
     var names = Object.keys(dirs).sort();
-    if (!names.length) { box.innerHTML = '<p class="empty">该文件夹内没有可预览的文档。</p>'; return; }
+    if (!names.length) { box.innerHTML = '<p class="empty">' + tr('empty.docs') + '</p>'; return; }
     names.forEach(function (dir) {
       var head = document.createElement('div');
       head.className = 'tfolder';
       head.textContent = dir === '.' ? folderRoot + '/' : dir + '/';
       head.title = head.textContent;
       box.appendChild(head);
-      dirs[dir].sort(function (a, b) { return a.name.localeCompare(b.name, 'zh'); }).forEach(function (it) {
+      dirs[dir].sort(function (a, b) { return a.name.localeCompare(b.name, window.I18N.get() === 'zh' ? 'zh' : 'en'); }).forEach(function (it) {
         var row = document.createElement('div');
         var d = docByPath(it.rel);
         row.className = 'tnode' + (d && d.id === activeId ? ' is-on' : '');
@@ -404,7 +393,7 @@
   function paintRecent() {
     var box = $('#recent');
     box.innerHTML = '';
-    if (!recent.length) { box.innerHTML = '<p class="empty">暂无记录。</p>'; return; }
+    if (!recent.length) { box.innerHTML = '<p class="empty">' + tr('empty.recent') + '</p>'; return; }
     recent.slice(0, 12).forEach(function (r, idx) {
       var el = document.createElement('div');
       el.className = 'tnode';
@@ -412,7 +401,7 @@
       var t = document.createElement('span'); t.style.cssText = 'color:var(--fg-faint);font-size:11px';
       t.textContent = fmtSize(r.size || (r.text ? r.text.length : 0));
       el.appendChild(nm); el.appendChild(t);
-      el.title = r.text ? '从缓存恢复内容（不读取磁盘）' : '重新选择该文件';
+      el.title = r.text ? tr('recent.cache') : tr('recent.reselect');
       el.onclick = function () {
         if (r.text) addDoc({ name: r.name, text: r.text, isMd: DOC_RE.test(r.name) });
         else pickFiles();
@@ -420,7 +409,7 @@
       box.appendChild(el);
       if (idx === 0 && recent.length > 1) {
         var clr = document.createElement('button');
-        clr.className = 'linklike'; clr.textContent = '清空记录';
+        clr.className = 'linklike'; clr.textContent = tr('recent.clear');
         clr.onclick = function (e) { e.stopPropagation(); recent = []; save(REC_KEY, recent); paintRecent(); };
         el.parentNode.appendChild(clr);
       }
@@ -457,7 +446,7 @@
     if (!hit) hit = recent.filter(function (r) { return r.text; })[0] || null;
     if (hit) {
       var d = addDoc({ name: hit.name, text: hit.text, isMd: DOC_RE.test(hit.name) });
-      $('#doctitle').title = '内容来自本机缓存，磁盘上的文件未被读取';
+      $('#doctitle').title = tr('status.cache');
       return;
     }
     welcome();
@@ -500,17 +489,18 @@
     var d = cur();
     var f = $('#st-file'), c = $('#st-count'), n = $('#st-note');
     if (!d) { f.textContent = ''; c.textContent = ''; n.textContent = ''; return; }
-    f.textContent = d.name + (d.dirty ? ' · 未保存' : '');
+    f.textContent = d.name + (d.dirty ? ' · ' + tr('dirty') : '');
     var t = d.text;
     var cn = (t.match(/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/g) || []).length;
     var en = (t.match(/[A-Za-z0-9_'-]+/g) || []).length;
-    c.textContent = (t.split('\n').length) + ' 行 · ' + fmtSize(t.length) + ' · 约 ' + (cn + en) + ' 词 · 约 ' +
-      Math.max(1, Math.round((cn + en) / 400)) + ' 分钟';
+    c.textContent = (t.split('\n').length) + ' ' + tr(t.split('\n').length === 1 ? 'status.line' : 'status.lines') + ' · ' + fmtSize(t.length) +
+      ' · ' + (cn + en) + ' ' + tr('status.words') + ' · ' +
+      Math.max(1, Math.round((cn + en) / 400)) + ' ' + tr('status.minutes');
     var notes = (d.notes || []).slice(0, 2);
     if (docs.length > 1) n.textContent = '';
     else n.textContent = notes.join(' / ');
     if (d.path) { $('#doctitle').textContent = d.name; $('#docsub').textContent = safeDecode(d.path); }
-    else { $('#doctitle').textContent = d.name; $('#docsub').textContent = d.handle ? '已连接原文件' : ''; }
+    else { $('#doctitle').textContent = d.name; $('#docsub').textContent = d.handle ? tr('status.linked') : ''; }
   }
 
   function fmtSize(n) {
@@ -528,7 +518,7 @@
     var box = $('#toc');
     box.innerHTML = '';
     var hs = $$('#article h1[id], #article h2[id], #article h3[id], #article h4[id], #article h5[id], #article h6[id]');
-    if (!hs.length) { box.innerHTML = '<p class="empty">这份文档没有标题。</p>'; spy = []; return; }
+    if (!hs.length) { box.innerHTML = '<p class="empty">' + tr('empty.headings') + '</p>'; spy = []; return; }
     hs.forEach(function (h) {
       var a = document.createElement('a');
       a.href = '#' + h.id;
@@ -596,7 +586,7 @@
       if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
       node.parentNode.replaceChild(frag, node);
     });
-    $('#findcount').textContent = findHits.length ? '0 / ' + findHits.length : '无匹配';
+    $('#findcount').textContent = findHits.length ? '0 / ' + findHits.length : tr('find.none');
     if (findHits.length) gotoFind(0);
   }
 
@@ -621,15 +611,15 @@
 
   function exportHtml() {
     var d = cur();
-    if (!d) return toast('先打开一个文档');
+    if (!d) return toast(tr('toast.noDoc'));
     var css = buildExportCss();
     var body = $('#article').innerHTML;
-    var html = '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n' +
+    var html = '<!DOCTYPE html>\n<html lang="' + (window.I18N.get() === 'zh' ? 'zh-CN' : 'en') + '">\n<head>\n<meta charset="utf-8">\n' +
       '<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' +
       MD.escapeHtml(d.name.replace(/\.[^.]+$/, '')) + '</title>\n<style>\n' + css + '\n</style>\n</head>\n' +
       '<body>\n<article class="markdown">' + body + '</article>\n</body>\n</html>';
     download(d.name.replace(/\.[^.]+$/i, '') + '.html', html, 'text/html');
-    toast('已导出 HTML（含样式，单文件可直接打开）');
+    toast(tr('toast.htmlExport'));
   }
 
   function buildExportCss() {
@@ -671,7 +661,7 @@
 
   async function copyRich() {
     var d = cur();
-    if (!d) return toast('先打开一个文档');
+    if (!d) return toast(tr('toast.noDoc'));
     try {
       var node = $('#article').cloneNode(true);
       $$('.cb-copy', node).forEach(function (b) { b.remove(); });
@@ -681,32 +671,32 @@
         'text/html': new Blob([html], { type: 'text/html' }),
         'text/plain': new Blob([d.text], { type: 'text/plain' })
       })]);
-      toast('已复制（富文本 + 纯文本），可直接粘贴到 Word / 邮件');
+      toast(tr('toast.copied'));
     } catch (e) {
-      try { await navigator.clipboard.writeText(d.text); toast('富文本复制不可用，已改为复制纯文本'); }
-      catch (e2) { toast('复制失败：浏览器拒绝了剪贴板写入'); }
+      try { await navigator.clipboard.writeText(d.text); toast(tr('toast.plainCopy')); }
+      catch (e2) { toast(tr('toast.copyFail')); }
     }
   }
 
   async function saveDoc() {
     var d = cur();
-    if (!d) return toast('先打开一个文档');
+    if (!d) return toast(tr('toast.noDoc'));
     if (d.handle && d.handle.createWritable) {
       try {
         var w = await d.handle.createWritable();
         await w.write(d.text);
         await w.close();
         d.dirty = false; paintTabs(); setStatus();
-        return toast('已写回原文件：' + d.name);
-      } catch (e) { toast('写回失败：' + e.message); }
+        return toast(tr('toast.saved', { name: d.name }));
+      } catch (e) { toast(tr('toast.saveFail', { msg: e.message })); }
     }
     download(d.name, d.text, 'text/markdown');
-    toast('该文件没有写入授权，已作为新文件下载');
+    toast(tr('toast.downloaded'));
   }
 
   function saveMd() {
     var d = cur();
-    if (!d) return toast('先打开一个文档');
+    if (!d) return toast(tr('toast.noDoc'));
     download(/\.(md|markdown|mdown|mkd|mdx)$/i.test(d.name) ? d.name : d.name + '.md', d.text, 'text/markdown');
   }
 
@@ -717,11 +707,11 @@
     if (!nodes.length) return;
     if (!mermaidLoaded && !mermaidLoading) {
       mermaidLoading = true;
-      toast('Mermaid 已开启，正在加载图表库（外部 CDN）');
+      toast(tr('toast.mermaidOn'));
       var s = document.createElement('script');
       s.src = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js';
       s.onload = function () { mermaidLoaded = true; window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' }); nodes.forEach(drawMermaid); };
-      s.onerror = function () { mermaidLoading = false; toast('Mermaid 库加载失败（可能无网络），已按代码显示'); };
+      s.onerror = function () { mermaidLoading = false; toast(tr('toast.mermaidFail')); };
       document.head.appendChild(s);
       return;
     }
@@ -758,7 +748,7 @@
 
   function pickDir() {
     if (window.showDirectoryPicker) {
-      window.showDirectoryPicker().then(function (dh) { walk(dh, '').then(function () { toast('已加载文件夹'); paintTree(); }); }).catch(function () { });
+      window.showDirectoryPicker().then(function (dh) { walk(dh, '').then(function () { toast(tr('toast.folderSimple')); paintTree(); }); }).catch(function () { });
       return;
     }
     $('#dir-input').click();
@@ -797,13 +787,13 @@
     var key = joinPath(d ? (d.path || d.name) : '', target);
     if (assetMap[key]) {
       readFile(assetMap[key].file, assetMap[key].path, null);
-      toast('已打开：' + assetMap[key].name);
+      toast(tr('toast.opened', { name: assetMap[key].name }));
       return;
     }
     if (/^https?:$/.test(location.protocol)) {
       var base = d && d.path ? new URL(d.path, location.href).href : location.href;
       var url = new URL(target, base);
-      if (url.origin !== location.origin) { toast('已拒绝跨站链接'); return; }
+      if (url.origin !== location.origin) { toast(tr('toast.crossSite')); return; }
       fetch(url.href).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.text();
@@ -813,10 +803,10 @@
         if (had) open(had.id);
         else addDoc({ name: name, path: url.pathname, text: t, isMd: DOC_RE.test(name) || !/\.(html?)$/i.test(name) });
         if (hash) setTimeout(function () { scrollToHash(hash); }, 100);
-      }).catch(function (e) { toast('无法打开 ' + name2(url) + '：' + e.message); });
+      }).catch(function (e) { toast(tr('toast.openFail', { name: name2(url), msg: e.message })); });
       return;
     }
-    toast('文档间跳转需要先用「打开文件夹」(Ctrl Shift O) 载入所在目录');
+    toast(tr('toast.needFolder'));
   }
 
   function name2(url) { return decodeURIComponent(url.pathname.split('/').pop()); }
@@ -865,7 +855,7 @@
       var cp = e.target.closest('.cb-copy');
       if (cp) {
         var txt = cp.getAttribute('data-code') || '';
-        copyText(txt).then(function () { cp.textContent = '已复制'; cp.classList.add('done'); setTimeout(function () { cp.textContent = '复制'; cp.classList.remove('done'); }, 1400); });
+        copyText(txt).then(function () { cp.textContent = tr('code.copied'); cp.classList.add('done'); setTimeout(function () { cp.textContent = tr('code.copy'); cp.classList.remove('done'); }, 1400); });
         e.preventDefault(); return;
       }
       var img = e.target.closest('img');
@@ -920,7 +910,7 @@
       e.preventDefault(); depth = 0; dz.classList.add('hidden');
       if (e.dataTransfer.files && e.dataTransfer.files.length) { addList(e.dataTransfer.files); paintTree(); return; }
       var t = e.dataTransfer.getData('text/plain');
-      if (t) { addDoc({ name: '拖入的文本.md', text: t }); }
+      if (t) { addDoc({ name: tr('doc.dropped'), text: t }); }
     });
 
     /* 粘贴 */
@@ -929,7 +919,7 @@
       var files = e.clipboardData && e.clipboardData.files;
       if (files && files.length) { addList(files); paintTree(); e.preventDefault(); return; }
       var txt = e.clipboardData && e.clipboardData.getData('text/plain');
-      if (txt && txt.length > 40 && !cur()) { addDoc({ name: '粘贴的内容.md', text: txt }); e.preventDefault(); }
+      if (txt && txt.length > 40 && !cur()) { addDoc({ name: tr('doc.pasted'), text: txt }); e.preventDefault(); }
     });
 
     /* 设置面板 */
@@ -956,7 +946,7 @@
         if (m[1] === 'html' || m[1] === 'breaks' || m[1] === 'mermaid' || m[1] === 'code') render();
       });
     });
-    $('#s-reset').onclick = function () { prefs = clone(DEFAULTS); save(PREF_KEY, prefs); applyPrefs(); syncInputs(); toast('已恢复默认设置'); };
+    $('#s-reset').onclick = function () { prefs = clone(DEFAULTS); save(PREF_KEY, prefs); applyPrefs(); syncInputs(); toast(tr('toast.reset')); };
     $('#s-selftest').onclick = function () {
       var box = $('#selftest');
       box.textContent = MD.selftest();
@@ -967,10 +957,13 @@
     $('#sc-close').onclick = function () { $('#shortcut').classList.add('hidden'); };
     $$('.modal').forEach(function (m) { m.addEventListener('click', function (e) { if (e.target === m) m.classList.add('hidden'); }); });
 
-    var scb = $('#sc-table');
-    scb.innerHTML = SHORTCUTS.map(function (s) {
-      return '<tr><td><kbd>' + MD.escapeHtml(s[0]) + '</kbd></td><td>' + MD.escapeHtml(s[1]) + '</td></tr>';
-    }).join('');
+    paintShortcuts();
+
+    /* 语言切换 */
+    $('#btn-lang').textContent = window.I18N.get() === 'zh' ? 'EN' : '中文';
+    $('#btn-lang').onclick = function () { window.I18N.set(window.I18N.get() === 'zh' ? 'en' : 'zh'); };
+    $('#s-lang').value = window.I18N.get();
+    $('#s-lang').onchange = function () { window.I18N.set(this.value); syncInputs(); };
 
     /* 侧栏宽度拖动 */
     var grip = $('#vsplit'), dragging = false;
@@ -1001,6 +994,7 @@
     $('#s-theme').value = prefs.theme;
     $('#s-cjk').value = prefs.cjk;
     $('#s-code').value = prefs.code;
+    $('#s-lang').value = window.I18N.get();
     $('#s-breaks').checked = !!prefs.breaks;
     $('#s-html').checked = !!prefs.html;
     $('#s-mermaid').checked = !!prefs.mermaid;
@@ -1009,7 +1003,7 @@
   function cycleTheme() {
     prefs.theme = prefs.theme === 'auto' ? 'light' : prefs.theme === 'light' ? 'dark' : 'auto';
     save(PREF_KEY, prefs); applyPrefs(); syncInputs();
-    toast('主题：' + ({ auto: '跟随系统', light: '浅色', dark: '深色' })[prefs.theme]);
+    toast(tr('toast.theme', { name: tr('set.theme.' + prefs.theme) }));
   }
 
   function act(name) {
@@ -1057,7 +1051,7 @@
       if (low === 'o') { e.preventDefault(); e.shiftKey ? pickDir() : pickFiles(); return; }
       if (low === 's') { e.preventDefault(); saveDoc(); return; }
       if (low === 'f') { e.preventDefault(); openFind(); return; }
-      if (low === 'n' && !inField) { e.preventDefault(); addDoc({ name: '未命名.md', text: '' }); $('#source').focus(); return; }
+      if (low === 'n' && !inField) { e.preventDefault(); addDoc({ name: tr('doc.untitled'), text: '' }); $('#source').focus(); return; }
       if (low === 'b') { e.preventDefault(); $('#btn-side').click(); return; }
       if (low === 'k') { e.preventDefault(); $$('.stab-btn')[prefs.side && $('.stab-btn.is-on').dataset.stab === 'files' ? 1 : 0].click(); $('#app').classList.remove('no-side'); return; }
       if (low === 'e' && !inField) { e.preventDefault(); setView(prefs.view === 'render' ? 'source' : prefs.view === 'source' ? 'split' : 'render'); return; }
@@ -1114,6 +1108,33 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2600);
   }
+
+  function paintShortcuts() {
+    $('#sc-table').innerHTML = SHORTCUTS.map(function (s) {
+      return '<tr><td><kbd>' + MD.escapeHtml(s[0]) + '</kbd></td><td>' +
+        MD.escapeHtml(tr('sc.' + s[1])) + '</td></tr>';
+    }).join('');
+  }
+
+  function applyLanguage() {
+    var d = cur();
+    var y = $('#pane-render').scrollTop;
+    window.I18N.applyStatic(document);
+    $('#btn-lang').textContent = window.I18N.get() === 'zh' ? 'EN' : '中文';
+    $('#s-lang').value = window.I18N.get();
+    paintShortcuts();
+    if (d) { render(); $('#pane-render').scrollTop = y; }
+    else welcome();
+    paintTabs(); paintTree(); paintRecent();
+    if (d) buildToc(d);
+    if (!$('#selftest').classList.contains('hidden')) $('#selftest').textContent = MD.selftest();
+    setStatus();
+  }
+
+  window.addEventListener(window.I18N.event, function () {
+    applyLanguage();
+    toast(tr('toast.lang', { name: tr('set.lang.' + window.I18N.get()) }));
+  });
 
   window.HUSHMD = { docs: docs, prefs: prefs, render: render, open: open };
 })();
