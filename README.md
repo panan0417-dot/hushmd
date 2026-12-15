@@ -11,10 +11,10 @@
 ## Download
 
 - **Web (no install):** <https://panan0417-dot.github.io/hushmd/>
-- **Windows installer (recommended):** [hushmd_x64.msi](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd_x64.msi) — installs to `Program Files\hushmd`, adds Start Menu / Desktop shortcuts, and registers `.md` / `.markdown` so double-clicking a file opens it in hushmd.
+- **Windows installer (recommended):** [hushmd_x64.msi](https://github.com/panan0417-dot/hushmd/releases/download/v1.1.0/hushmd_x64.msi) — opens in a **standalone app window** (no address bar or tabs). The wizard lets you **choose the install folder**; the `.md` / `.markdown` file association is an **optional feature, off by default**.
 - **Windows app package:** [hushmd_x64.msix](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix) · [`.msix64` alias](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix64)
 
-Both packages are signed with a self-signed test certificate ([hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd.cer)). See the [Installation Guide](INSTALL.md) for SmartScreen handling, how to set hushmd as the default `.md` app, silent install and uninstall. Either package only wraps the same local files and opens `index.html` in your default browser.
+Both packages are signed with a self-signed test certificate ([hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.1.0/hushmd.cer)). See the [Installation Guide](INSTALL.md) for SmartScreen handling, choosing the install folder, opting into `.md` association, setting the default app, silent install and uninstall.
 
 hushmd is a lightweight, browser-based Markdown viewer designed for everyone. Whether you're reading documentation, technical notes, README files, or personal knowledge bases, hushmd makes viewing Markdown documents simple and enjoyable.
 
@@ -85,7 +85,8 @@ To read a whole folder of docs: press `Ctrl+Shift+O`, then click files in the le
 | Images | Click to zoom; with a folder open, relative paths like `![](./img/a.png)` resolve |
 | Appearance | Font size, line height, page width, CJK font family (sans / serif / mono), theme — settings persist locally |
 | Language | English / 简体中文 interface; switch from the sidebar or Preferences, no reload |
-| Windows file association | The MSI registers `.md` / `.markdown`; double-click a file to render it directly in hushmd |
+| Windows app window | The MSI opens hushmd in a Chromium `--app=` window — no address bar, no tabs, own taskbar icon |
+| Windows file association | Optional MSI feature (off by default); when enabled, double-clicking `.md` / `.markdown` renders it in hushmd |
 
 ## Project structure
 

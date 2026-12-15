@@ -7,7 +7,7 @@ hushmd 提供三种安装方式，任选其一——它们打开的都是同一�
 | 方式 | 适合场景 | 需要安装 |
 |---|---|---|
 | **网页版** | 先试试看、受限环境 | 否 |
-| **MSI 安装包**（`.msi`） | Windows 日常使用、`.md` 文件关联 | 是 |
+| **MSI 安装包**（`.msi`） | Windows 日常使用、独立应用窗口、可选 `.md` 关联 | 是 |
 | **MSIX 应用包**（`.msix`） | 托管 / 侧载的 Windows 设备 | 是 |
 
 文件在 [Releases 页面](https://github.com/panan0417-dot/hushmd/releases/latest)。
@@ -23,12 +23,14 @@ hushmd 提供三种安装方式，任选其一——它们打开的都是同一�
 ## 2. MSI 安装包 — Windows 推荐
 
 1. 从最新 Release 下载 `hushmd_x64.msi`。
-2. 双击按向导安装。会安装到 `C:\Program Files\hushmd`，并添加**开始菜单**项和**桌面**快捷方式。
-3. 从开始菜单启动 hushmd；或直接双击任意 `.md` 文件——安装程序已注册 `.md` / `.markdown` 用 hushmd 打开。
+2. 双击，向导会让你选择：
+   - **目标文件夹** — 默认 `C:\Program Files\hushmd`，可浏览改到任意路径。
+   - **功能** — "hushmd"（阅读器 + 快捷方式）必装；**"Open .md files with hushmd (optional)" 默认不勾选**，只有需要文件关联时才选上。
+3. 从开始菜单或桌面启动 hushmd。它会打开一个**独立应用窗口**（Chromium `--app=` 模式：无地址栏、无标签页、独立任务栏图标），不是浏览器网页。若勾选了可选功能，双击 `.md` 也会在同一个应用窗口里打开。
 
 ### 把 hushmd 设为 `.md` 的默认程序
 
-MSI 会注册"使用 hushmd 打开"操作，但不会强制改系统默认（Windows 要求由用户决定）。设为默认：
+可选功能只会注册"使用 hushmd 打开"操作，不会强制改系统默认（Windows 要求由用户决定）。设为默认：
 
 1. 右键任意 `.md` 文件 → **打开方式** → **选择其他应用**。
 2. 选择 **hushmd** → 勾选 **始终使用此应用打开 .md 文件** → **确定**。
@@ -37,10 +39,16 @@ MSI 会注册"使用 hushmd 打开"操作，但不会强制改系统默认（Win
 
 ### 静默 / 批量安装
 
-IT 部署可用：
+IT 部署（只装阅读器，不装文件关联）：
 
 ```
 msiexec /i hushmd_x64.msi /qn
+```
+
+同时安装可选的 `.md` 关联，或更改安装目录：
+
+```
+msiexec /i hushmd_x64.msi /qn ADDLOCAL=MainFeature,FileAssoc INSTALLFOLDER="D:\Tools\hushmd"
 ```
 
 静默卸载：
@@ -79,6 +87,8 @@ MSIX 在部分 Windows 版本上无法成为 `.md` 的默认程序；如果需�
 
 ## 关于 `.md` 文件关联
 
-浏览器禁止 `file://` 页面读取其他本地文件，因此 MSI 用一个小辅助脚本（`open-md.ps1`）读取被点击的 `.md`，base64 编码进查看器 URL 后渲染。超过 20 KB 的文件不会通过 URL 传递；这类文件请打开 hushmd 后用 `Ctrl+O` 阅读。
+MSI 通过 `hushmd.ps1` 启动阅读器，用 Edge/Chrome 的 `--app=` 模式打开——独立窗口、无地址栏和标签页，并使用 `%LOCALAPPDATA%\hushmd\app-profile` 下的独立配置文件，因此语言/主题偏好会保留，且与日常浏览互不干扰。若本机没有 Chromium 浏览器，则回退到默认浏览器的普通标签页。
+
+浏览器禁止 `file://` 页面读取其他本地文件，因此辅助脚本会读取被点击的 `.md`，base64 编码进查看器 URL 后在应用窗口渲染。超过 20 KB 的文件不会通过 URL 传递；这类文件请打开 hushmd 后用**打开文件**按钮阅读。
 
 整个过程不会有任何数据离开本机。

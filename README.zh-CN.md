@@ -5,10 +5,10 @@
 ## 下载
 
 - **网页版（免安装）：** <https://panan0417-dot.github.io/hushmd/>
-- **Windows 安装包（推荐）：** [hushmd_x64.msi](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd_x64.msi) — 安装到 `Program Files\hushmd`，创建开始菜单和桌面快捷方式，并注册 `.md` / `.markdown`：双击文件即可用 hushmd 打开。
+- **Windows 安装包（推荐）：** [hushmd_x64.msi](https://github.com/panan0417-dot/hushmd/releases/download/v1.1.0/hushmd_x64.msi) — 以**独立应用窗口**打开（无地址栏、无标签页）。安装向导可**选择安装目录**；`.md` / `.markdown` 文件关联是**可选功能，默认不勾选**。
 - **Windows 应用包：** [hushmd_x64.msix](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix) · [`.msix64` 别名](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix64)
 
-两个安装包都使用自签名测试证书（[hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd.cer)）。SmartScreen 处理、如何把 hushmd 设为 `.md` 默认程序、静默安装与卸载，见[安装指南](INSTALL.zh-CN.md)。包内只是同一套本地文件，安装后仍是用默认浏览器打开 `index.html`。
+两个安装包都使用自签名测试证书（[hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.1.0/hushmd.cer)）。SmartScreen 处理、选择安装目录、启用 `.md` 关联、设为默认程序、静默安装与卸载，见[安装指南](INSTALL.zh-CN.md)。
 
 **一个简单、快速、注重隐私的 Markdown 阅读器。**
 
@@ -76,7 +76,8 @@
 | 图片 | 点击放大；打开文件夹时可解析 `![](./img/a.png)` 相对路径 |
 | 外观 | 字号、行高、页面宽度、中文字体（无衬线/衬线/等宽）、主题，设置存在本机 |
 | 语言 | 英文 / 简体中文界面，侧栏或设置里一键切换，无需刷新 |
-| Windows 文件关联 | MSI 注册 `.md` / `.markdown`，双击文件即可在 hushmd 中渲染 |
+| Windows 应用窗口 | MSI 以 Chromium `--app=` 窗口打开 hushmd：无地址栏、无标签页、独立任务栏图标 |
+| Windows 文件关联 | MSI 可选功能（默认关闭）；启用后双击 `.md` / `.markdown` 即在 hushmd 中渲染 |
 
 ## 文件构成
 
