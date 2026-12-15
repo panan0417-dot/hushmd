@@ -11,7 +11,8 @@ hushmd stays deliberately small: five local files, no build step, no dependencie
 - [x] 19-assertion self-test in the settings panel
 - [x] Inline footnote references (`[^1]`) render as numbered superscripts — definitions are now pre-collected before blocks are rendered
 - [x] Bilingual interface (English / 简体中文) with an instant, remembered language toggle
-- [x] Optional x64 MSIX package for Windows (same local files, opens in the default browser)
+- [x] Optional x64 MSI + MSIX packages for Windows (same local files, open in the default browser)
+- [x] `.md` / `.markdown` file association in the MSI — double-click a document to render it; documented default-app setup
 - [ ] Keep the parser honest: more edge cases in the self-test suite
 
 ## Next — v1.2

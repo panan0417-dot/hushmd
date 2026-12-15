@@ -11,10 +11,10 @@
 ## Download
 
 - **Web (no install):** <https://panan0417-dot.github.io/hushmd/>
-- **Windows installer (recommended):** [hushmd_x64.msi](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd_x64.msi) — installs to `Program Files\hushmd` and adds Start Menu / Desktop shortcuts.
+- **Windows installer (recommended):** [hushmd_x64.msi](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd_x64.msi) — installs to `Program Files\hushmd`, adds Start Menu / Desktop shortcuts, and registers `.md` / `.markdown` so double-clicking a file opens it in hushmd.
 - **Windows app package:** [hushmd_x64.msix](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix) · [`.msix64` alias](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix64)
 
-Both packages are signed with a self-signed test certificate ([hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd.cer)). If SmartScreen blocks the install, trust that certificate first. Either package only wraps the same local files and opens `index.html` in your default browser.
+Both packages are signed with a self-signed test certificate ([hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.2/hushmd.cer)). See the [Installation Guide](INSTALL.md) for SmartScreen handling, how to set hushmd as the default `.md` app, silent install and uninstall. Either package only wraps the same local files and opens `index.html` in your default browser.
 
 hushmd is a lightweight, browser-based Markdown viewer designed for everyone. Whether you're reading documentation, technical notes, README files, or personal knowledge bases, hushmd makes viewing Markdown documents simple and enjoyable.
 
@@ -85,6 +85,7 @@ To read a whole folder of docs: press `Ctrl+Shift+O`, then click files in the le
 | Images | Click to zoom; with a folder open, relative paths like `![](./img/a.png)` resolve |
 | Appearance | Font size, line height, page width, CJK font family (sans / serif / mono), theme — settings persist locally |
 | Language | English / 简体中文 interface; switch from the sidebar or Preferences, no reload |
+| Windows file association | The MSI registers `.md` / `.markdown`; double-click a file to render it directly in hushmd |
 
 ## Project structure
 
@@ -97,6 +98,7 @@ To read a whole folder of docs: press `Ctrl+Shift+O`, then click files in the le
 | `i18n.js` | Bilingual string tables, language detection, switching and persistence |
 | `start-server.bat` | Optional Windows helper. Starts a local server at `http://127.0.0.1:8765` and opens the page (enables `?file=` preview and folder navigation) |
 | `USAGE.md` | Full user manual |
+| `INSTALL.md` / `INSTALL.zh-CN.md` | Installation guide: MSI / MSIX / web, SmartScreen, `.md` default app, silent install |
 | `docs/` | Screenshots, demo GIF, and `release-notes.md` — the sample document used for them |
 
 ## Supported syntax

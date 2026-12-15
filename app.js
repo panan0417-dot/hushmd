@@ -55,9 +55,38 @@
     applyPrefs();
     bindUI();
     var viaUrl = new URLSearchParams(location.search).get('file');
-    if (!viaUrl) restoreSession(); else welcome();
+    var viaShell = /(?:^#|&)md=([^&]+)/.test(location.hash || '');
+    if (!viaUrl && !viaShell) restoreSession(); else welcome();
     setStatus();
-    loadFromUrl();
+    if (viaShell) loadFromShell(); else loadFromUrl();
+  }
+
+  /** 文件关联 / 命令行传入：#md=<base64>&n=<base64文件名> —— file:// 下也能直接渲染 */
+  function loadFromShell() {
+    var hash = location.hash || '';
+    var m = /(?:^#|&)md=([^&]+)/.exec(hash);
+    if (!m) return;
+    function toBytes(s) {
+      var bin = decodeURIComponent(s);
+      var raw = atob(bin);
+      var out = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+      return out;
+    }
+    function toText(bytes) {
+      try { return new TextDecoder('utf-8').decode(bytes); }
+      catch (e) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return s; }
+    }
+    try {
+      var text = toText(toBytes(m[1]));
+      var name = tr('doc.untitled');
+      var nm = /(?:^#|&)n=([^&]+)/.exec(hash);
+      if (nm) name = toText(toBytes(nm[1])) || name;
+      addDoc({ name: name, path: name, text: text, isMd: DOC_RE.test(name) || true });
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    } catch (e) {
+      toast(tr('toast.paramFail', { q: 'shell', msg: e.message }));
+    }
   }
 
   /** ?file=<路径> 只读预览（仅在 http 本机服务下生效，file:// 下浏览器禁止 fetch） */
