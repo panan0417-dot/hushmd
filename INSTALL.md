@@ -23,9 +23,9 @@ Open <https://panan0417-dot.github.io/hushmd/> in Chrome, Edge, Firefox or Safar
 ## 2. MSI installer — recommended on Windows
 
 1. Download `hushmd_x64.msi` from the latest release.
-2. Double-click it. The wizard asks you to choose:
-   - **Destination folder** — the default is `C:\Program Files\hushmd`, but you can browse to any path.
-   - **Features** — "hushmd" (the viewer + shortcuts) is always installed. **"Open .md files with hushmd (optional)" is NOT selected by default**; tick it only if you want the file association.
+2. Double-click it. The wizard UI is **Simplified Chinese**, and installs **per-user without administrator rights** (no UAC prompt). It asks you to choose:
+   - **目标文件夹 (Destination folder)** — the default is `%LOCALAPPDATA%\hushmd`, and you can browse to any path.
+   - **功能 (Features)** — "hushmd 阅读器" (viewer + shortcuts) is always installed. **"关联 .md 文件（可选）" is NOT selected by default**; tick it only if you want the file association.
 3. Launch **hushmd** from the Start Menu or Desktop. It opens in a **standalone app window** (Chromium `--app=` mode: no address bar, no tabs, its own taskbar icon) — not a browser page. If you enabled the optional feature, double-clicking a `.md` opens it in the same app window.
 
 ### Set hushmd as the default `.md` app

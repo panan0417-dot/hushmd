@@ -11,10 +11,10 @@
 ## Download
 
 - **Web (no install):** <https://panan0417-dot.github.io/hushmd/>
-- **Windows installer (recommended):** [hushmd_x64.msi](https://github.com/panan0417-dot/hushmd/releases/download/v1.1.0/hushmd_x64.msi) — opens in a **standalone app window** (no address bar or tabs). The wizard lets you **choose the install folder**; the `.md` / `.markdown` file association is an **optional feature, off by default**.
+- **Windows installer (recommended):** [hushmd_x64.msi](https://github.com/panan0417-dot/hushmd/releases/download/v1.2.0/hushmd_x64.msi) — opens in a **standalone app window** (no address bar or tabs). Installs **per-user without administrator rights** (default `%LOCALAPPDATA%\hushmd`), with a **Chinese wizard UI**; the wizard lets you **choose the install folder**; the `.md` / `.markdown` file association is an **optional feature, off by default**.
 - **Windows app package:** [hushmd_x64.msix](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix) · [`.msix64` alias](https://github.com/panan0417-dot/hushmd/releases/download/v1.0.1/hushmd_x64.msix64)
 
-Both packages are signed with a self-signed test certificate ([hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.1.0/hushmd.cer)). See the [Installation Guide](INSTALL.md) for SmartScreen handling, choosing the install folder, opting into `.md` association, setting the default app, silent install and uninstall.
+Both packages are signed with a self-signed test certificate ([hushmd.cer](https://github.com/panan0417-dot/hushmd/releases/download/v1.2.0/hushmd.cer)). See the [Installation Guide](INSTALL.md) for SmartScreen handling, choosing the install folder, opting into `.md` association, setting the default app, silent install and uninstall.
 
 hushmd is a lightweight, browser-based Markdown viewer designed for everyone. Whether you're reading documentation, technical notes, README files, or personal knowledge bases, hushmd makes viewing Markdown documents simple and enjoyable.
 
